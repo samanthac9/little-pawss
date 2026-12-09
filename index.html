@@ -48,13 +48,43 @@ body {
 
 }
 
-header { text-align:center;padding:24px 12px 12px; }
+header {
 
-header h1 { margin:0;color:var(--green);font-size:32px; }
+  text-align:center;
 
-header p { margin:6px 0;color:#969487;font-size:14px; }
+  padding:24px 12px 12px;
 
-main { max-width:550px;margin:auto;padding:10px 15px 40px; }
+}
+
+header h1 {
+
+  margin:0;
+
+  color:var(--green);
+
+  font-size:32px;
+
+}
+
+header p {
+
+  margin:6px 0;
+
+  color:#969487;
+
+  font-size:14px;
+
+}
+
+main {
+
+  max-width:550px;
+
+  margin:auto;
+
+  padding:10px 15px 40px;
+
+}
 
 .card {
 
@@ -70,19 +100,43 @@ main { max-width:550px;margin:auto;padding:10px 15px 40px; }
 
 }
 
-h2 { font-size:18px;margin:0 0 13px; }
+h2 {
 
-.small { font-size:12px;color:#999487; }
+  font-size:18px;
+
+  margin:0 0 13px;
+
+}
+
+.small {
+
+  font-size:12px;
+
+  color:#999487;
+
+}
+
+/* PET HOME */
 
 .pet-scene {
 
-  background:linear-gradient(145deg,#edf0e5,#e5ebdf);
+  background:linear-gradient(180deg,#edf1e6 0%,#e6ecdf 72%,#dce5d3 100%);
 
   border-radius:20px;
 
   text-align:center;
 
-  padding:12px;
+  position:relative;
+
+  overflow:hidden;
+
+  height:275px;
+
+}
+
+.pet-world {
+
+  height:215px;
 
   position:relative;
 
@@ -90,33 +144,269 @@ h2 { font-size:18px;margin:0 0 13px; }
 
 }
 
-.pet-art {
+.pet-world::after {
+
+  content:"";
+
+  position:absolute;
+
+  bottom:0;
+
+  left:0;
 
   width:100%;
 
-  height:270px;
+  height:35px;
 
-  display:block;
+  background:#cbd9bd;
 
-  position:relative;
+  border-radius:50% 50% 0 0;
 
 }
 
-.pet-art canvas {
+.scene-flower {
+
+  position:absolute;
+
+  bottom:20px;
+
+  font-size:22px;
+
+  z-index:2;
+
+  animation:flowerSway 3s ease-in-out infinite alternate;
+
+}
+
+.flower-one { left:8%; }
+
+.flower-two { right:10%; animation-delay:1s; }
+
+.flower-three { left:27%; font-size:15px; }
+
+@keyframes flowerSway {
+
+  from { transform:rotate(-8deg); }
+
+  to { transform:rotate(8deg); }
+
+}
+
+/* ANIMATED PET */
+
+.pet-character {
+
+  position:absolute;
+
+  z-index:3;
+
+  bottom:8px;
+
+  left:8%;
+
+  width:145px;
+
+  height:190px;
+
+  border:0;
+
+  padding:0;
+
+  background:transparent;
+
+  cursor:pointer;
+
+  animation:wander 13s ease-in-out infinite alternate;
+
+  -webkit-tap-highlight-color:transparent;
+
+}
+
+@keyframes wander {
+
+  0% { left:7%; }
+
+  100% { left:69%; }
+
+}
+
+.pet-doodle {
 
   width:100%;
 
   height:100%;
 
-  display:block;
+  overflow:visible;
 
-  touch-action:pan-y;
+  animation:idleBob 2s ease-in-out infinite;
+
+  transform-origin:bottom center;
 
 }
 
-.pet-name { font-size:25px;font-weight:750;margin-top:5px; }
+@keyframes idleBob {
 
-.pet-stage { color:var(--green);font-size:13px;margin-top:5px; }
+  0%,100% { transform:translateY(0) rotate(0); }
+
+  50% { transform:translateY(-5px) rotate(2deg); }
+
+}
+
+.pet-character.playing .pet-doodle {
+
+  animation:playBounce .45s ease-in-out infinite alternate;
+
+}
+
+@keyframes playBounce {
+
+  from { transform:translateY(0) rotate(-8deg) scale(1); }
+
+  to { transform:translateY(-23px) rotate(8deg) scale(1.05); }
+
+}
+
+/* Blinking */
+
+.eye-blink {
+
+  transform-box:fill-box;
+
+  transform-origin:center;
+
+  animation:blink 4s infinite;
+
+}
+
+@keyframes blink {
+
+  0%,44%,48%,100% { transform:scaleY(1); }
+
+  46% { transform:scaleY(.08); }
+
+}
+
+/* Moving feet */
+
+.leg-left {
+
+  transform-box:fill-box;
+
+  transform-origin:top center;
+
+  animation:legMove .45s ease-in-out infinite alternate;
+
+}
+
+.leg-right {
+
+  transform-box:fill-box;
+
+  transform-origin:top center;
+
+  animation:legMove .45s ease-in-out infinite alternate-reverse;
+
+}
+
+@keyframes legMove {
+
+  from { transform:rotate(-12deg); }
+
+  to { transform:rotate(12deg); }
+
+}
+
+/* Wings */
+
+.pet-wing {
+
+  transform-box:fill-box;
+
+  transform-origin:top center;
+
+  animation:wingMove 1.2s ease-in-out infinite alternate;
+
+}
+
+@keyframes wingMove {
+
+  from { transform:rotate(-8deg); }
+
+  to { transform:rotate(12deg); }
+
+}
+
+/* Tail */
+
+.pet-tail {
+
+  transform-box:fill-box;
+
+  transform-origin:left center;
+
+  animation:tailWag .7s ease-in-out infinite alternate;
+
+}
+
+@keyframes tailWag {
+
+  from { transform:rotate(-12deg); }
+
+  to { transform:rotate(12deg); }
+
+}
+
+.play-heart {
+
+  position:absolute;
+
+  font-size:22px;
+
+  top:5px;
+
+  right:25px;
+
+  opacity:0;
+
+  pointer-events:none;
+
+}
+
+.pet-character.playing .play-heart {
+
+  animation:heartPop 1s ease-out infinite;
+
+}
+
+@keyframes heartPop {
+
+  0% { opacity:0;transform:translateY(15px) scale(.5); }
+
+  30% { opacity:1; }
+
+  100% { opacity:0;transform:translateY(-35px) scale(1.3); }
+
+}
+
+.pet-name {
+
+  font-size:25px;
+
+  font-weight:750;
+
+  margin-top:5px;
+
+}
+
+.pet-stage {
+
+  color:var(--green);
+
+  font-size:13px;
+
+  margin-top:5px;
+
+}
 
 .message {
 
@@ -164,9 +454,23 @@ h2 { font-size:18px;margin:0 0 13px; }
 
 }
 
-.pet-tab.selected { background:var(--sage);color:white; }
+.pet-tab.selected {
 
-.stats { display:grid;gap:12px; }
+  background:var(--sage);
+
+  color:white;
+
+}
+
+/* STATS */
+
+.stats {
+
+  display:grid;
+
+  gap:12px;
+
+}
 
 .stat-top {
 
@@ -192,7 +496,17 @@ h2 { font-size:18px;margin:0 0 13px; }
 
 }
 
-.fill { height:100%;background:#a7b996;border-radius:20px; }
+.fill {
+
+  height:100%;
+
+  background:#a7b996;
+
+  border-radius:20px;
+
+}
+
+/* CARE */
 
 .care-grid {
 
@@ -234,11 +548,29 @@ h2 { font-size:18px;margin:0 0 13px; }
 
 }
 
-.care-button.done { background:#dfe9dc;color:#71816a; }
+.care-button.done {
 
-.care-button:disabled { opacity:.8; }
+  background:#dfe9dc;
 
-.task-count { color:#829275;font-size:13px;margin-bottom:12px; }
+  color:#71816a;
+
+}
+
+.care-button:disabled {
+
+  opacity:.8;
+
+}
+
+.task-count {
+
+  color:#829275;
+
+  font-size:13px;
+
+  margin-bottom:12px;
+
+}
 
 input,select {
 
@@ -300,6 +632,8 @@ button.secondary {
 
 }
 
+/* ADOPTION */
+
 .animal-grid {
 
   display:grid;
@@ -350,11 +684,53 @@ button.secondary {
 
 }
 
-.section-note { font-size:12px;color:#999487;margin:-5px 0 13px; }
+.section-note {
 
-footer { text-align:center;color:#aaa394;font-size:12px;padding:12px; }
+  font-size:12px;
+
+  color:#999487;
+
+  margin:-5px 0 13px;
+
+}
+
+footer {
+
+  text-align:center;
+
+  color:#aaa394;
+
+  font-size:12px;
+
+  padding:12px;
+
+}
 
 .hidden { display:none; }
+
+@media(prefers-reduced-motion:reduce) {
+
+  .pet-character,
+
+  .pet-doodle,
+
+  .pet-wing,
+
+  .pet-tail,
+
+  .leg-left,
+
+  .leg-right,
+
+  .eye-blink,
+
+  .scene-flower {
+
+    animation:none !important;
+
+  }
+
+}
 
 </style>
 
@@ -372,1151 +748,183 @@ footer { text-align:center;color:#aaa394;font-size:12px;padding:12px; }
 
 <main>
 
-<section class="card">
+  <section class="card">
 
-  <h2>♡ My little family</h2>
+    <h2>♡ My little family</h2>
 
-  <div class="pet-tabs" id="petTabs"></div>
+    <div class="pet-tabs" id="petTabs"></div>
 
-  <div class="pet-scene">
+    <div class="pet-scene">
 
-    <div class="pet-art" id="petArt"></div>
+      <div class="pet-world">
 
-    <div class="pet-name" id="petName">Willow</div>
+        <span class="scene-flower flower-one">🌼</span>
 
-    <div class="pet-stage" id="petStage">Baby owl · 0 days old</div>
+        <span class="scene-flower flower-two">🌷</span>
 
-  </div>
+        <span class="scene-flower flower-three">🌱</span>
 
-  <div class="message" id="message">
+        <div id="petArt"></div>
 
-    Welcome to your cozy little home! ♡
+      </div>
 
-  </div>
+      <div class="pet-name" id="petName">Willow</div>
 
-</section>
+      <div class="pet-stage" id="petStage">
 
-<section class="card">
+        Baby owl · 0 days old
 
-  <h2>🌷 Daily care routine</h2>
+      </div>
 
-  <div class="task-count" id="taskCount"></div>
+    </div>
 
-  <div class="care-grid" id="careGrid"></div>
+    <div class="message" id="message">
 
-  <div class="message" id="taskMessage"></div>
+      Welcome to your cozy little home! ♡
 
-</section>
+    </div>
 
-<section class="card">
+  </section>
 
-  <h2>♡ Pet needs</h2>
+  <section class="card">
 
-  <div class="stats" id="stats"></div>
+    <h2>🌷 Daily care routine</h2>
 
-</section>
+    <div class="task-count" id="taskCount"></div>
 
-<section class="card">
+    <div class="care-grid" id="careGrid"></div>
 
-  <h2>📖 My collection</h2>
+    <div class="message" id="taskMessage"></div>
 
-  <p class="section-note">All your adopted animals live here.</p>
+  </section>
 
-  <div class="pet-tabs" id="collection"></div>
+  <section class="card">
 
-</section>
+    <h2>♡ Pet needs</h2>
 
-<section class="card">
+    <div class="stats" id="stats"></div>
 
-  <h2>🏡 Adopt a new friend</h2>
+  </section>
 
-  <label for="petNameInput">Give your pet a name</label>
+  <section class="card">
 
-  <input id="petNameInput" maxlength="20" placeholder="Enter a name...">
+    <h2>📖 My collection</h2>
 
-  <h2 style="margin-top:8px">Choose an animal</h2>
+    <p class="section-note">
 
-  <p class="section-note">Pick your favorite variety!</p>
+      All your adopted animals live here.
 
-  <div class="animal-grid" id="animalGrid"></div>
+    </p>
 
-  <p class="small" id="selectedAnimalText">
+    <div class="pet-tabs" id="collection"></div>
 
-    Selected: Great horned owl
+  </section>
 
-  </p>
+  <section class="card">
 
-  <button class="primary" onclick="adopt()">
+    <h2>🏡 Adopt a new friend</h2>
 
-    ♡ Adopt my new friend
+    <label for="petNameInput">Give your pet a name</label>
 
-  </button>
+    <input
 
-</section>
+      id="petNameInput"
 
-<footer>Made with love · Little Paws 🐾</footer>
+      maxlength="20"
+
+      placeholder="Enter a name..."
+
+    >
+
+    <h2 style="margin-top:8px">Choose an animal</h2>
+
+    <p class="section-note">Pick your favorite variety!</p>
+
+    <div class="animal-grid" id="animalGrid"></div>
+
+    <p class="small" id="selectedAnimalText">
+
+      Selected: Great horned owl
+
+    </p>
+
+    <button class="primary" onclick="adopt()">
+
+      ♡ Adopt my new friend
+
+    </button>
+
+  </section>
+
+  <footer>Made with love · Little Paws 🐾</footer>
 
 </main>
 
-<!-- Three.js 3D ENGINE -->
+<script>
 
-<script type="module">
-
-import * as THREE from
-
-"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-
-/* --------------------------------
-
-   3D PET ENGINE
-
--------------------------------- */
-
-const petContainer = document.getElementById("petArt");
-
-const scene = new THREE.Scene();
-
-scene.background = new THREE.Color("#e9eee2");
-
-const camera = new THREE.PerspectiveCamera(
-
-  35,
-
-  1,
-
-  0.1,
-
-  100
-
-);
-
-camera.position.set(0,1.4,6.8);
-
-camera.lookAt(0,0.9,0);
-
-const renderer = new THREE.WebGLRenderer({
-
-  antialias:true,
-
-  alpha:false
-
-});
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-
-renderer.shadowMap.enabled = true;
-
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
-renderer.toneMappingExposure = 1.2;
-
-petContainer.appendChild(renderer.domElement);
-
-function resizeScene() {
-
-  const width = petContainer.clientWidth;
-
-  const height = petContainer.clientHeight;
-
-  if (!width || !height) return;
-
-  camera.aspect = width/height;
-
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(width,height,false);
-
-}
-
-new ResizeObserver(resizeScene).observe(petContainer);
-
-resizeScene();
-
-/* Lighting */
-
-scene.add(new THREE.HemisphereLight(
-
-  0xffffff,
-
-  0xaaa18c,
-
-  2
-
-));
-
-const sunlight = new THREE.DirectionalLight(
-
-  0xffffff,
-
-  3
-
-);
-
-sunlight.position.set(-3,6,5);
-
-sunlight.castShadow = true;
-
-scene.add(sunlight);
-
-const fillLight = new THREE.PointLight(
-
-  0xffe6d5,
-
-  35,
-
-  15
-
-);
-
-fillLight.position.set(3,2,4);
-
-scene.add(fillLight);
-
-/* Ground */
-
-const ground = new THREE.Mesh(
-
-  new THREE.CircleGeometry(1.35,48),
-
-  new THREE.MeshStandardMaterial({
-
-    color:"#d6dfcd",
-
-    roughness:1
-
-  })
-
-);
-
-ground.rotation.x = -Math.PI/2;
-
-ground.position.y = -0.02;
-
-ground.scale.set(1.3,0.65,1);
-
-scene.add(ground);
-
-/* Materials */
-
-function material(color,roughness=0.85) {
-
-  return new THREE.MeshStandardMaterial({
-
-    color,
-
-    roughness
-
-  });
-
-}
-
-/* Geometry helpers */
-
-function sphere(parent,x,y,z,sx,sy,sz,color) {
-
-  const mesh = new THREE.Mesh(
-
-    new THREE.SphereGeometry(1,32,24),
-
-    material(color)
-
-  );
-
-  mesh.position.set(x,y,z);
-
-  mesh.scale.set(sx,sy,sz);
-
-  mesh.castShadow = true;
-
-  mesh.receiveShadow = true;
-
-  parent.add(mesh);
-
-  return mesh;
-
-}
-
-function cone(parent,x,y,z,radius,height,color,rotation=0) {
-
-  const mesh = new THREE.Mesh(
-
-    new THREE.ConeGeometry(radius,height,24),
-
-    material(color)
-
-  );
-
-  mesh.position.set(x,y,z);
-
-  mesh.rotation.z = rotation;
-
-  mesh.castShadow = true;
-
-  parent.add(mesh);
-
-  return mesh;
-
-}
-
-function cylinder(parent,x,y,z,r1,r2,height,color) {
-
-  const mesh = new THREE.Mesh(
-
-    new THREE.CylinderGeometry(r1,r2,height,24),
-
-    material(color)
-
-  );
-
-  mesh.position.set(x,y,z);
-
-  mesh.castShadow = true;
-
-  parent.add(mesh);
-
-  return mesh;
-
-}
-
-function wing(parent,x,y,z,color,side=1) {
-
-  const w = sphere(
-
-    parent,x,y,z,
-
-    0.18,0.43,0.10,color
-
-  );
-
-  w.rotation.z = side * -0.65;
-
-  for(let i=0;i<3;i++) {
-
-    sphere(
-
-      parent,
-
-      x+side*(0.08+i*0.045),
-
-      y-0.13+i*0.13,
-
-      z-0.07,
-
-      0.09,0.18,0.06,color
-
-    );
-
-  }
-
-}
-
-function eyes(parent) {
-
-  for(const x of [-0.19,0.19]) {
-
-    sphere(parent,x,1.16,0.48,0.105,0.12,0.07,"#fffdf5");
-
-    sphere(parent,x,1.16,0.545,0.060,0.075,0.035,"#443b35");
-
-    sphere(parent,x-0.018,1.19,0.57,0.022,0.025,0.015,"#ffffff");
-
-  }
-
-  // Little nose
-
-  sphere(parent,0,0.99,0.55,0.055,0.04,0.035,"#9a7469");
-
-  // Rosy cheeks
-
-  sphere(parent,-0.35,1.00,0.47,0.10,0.055,0.025,"#eab9ae");
-
-  sphere(parent,0.35,1.00,0.47,0.10,0.055,0.025,"#eab9ae");
-
-}
-
-/* Animal colors */
-
-function animalColor(name) {
-
-  const colors = {
-
-    "Great horned owl":"#aa8060",
-
-    "Snowy owl":"#eeeae1",
-
-    "Blue-feathered owl":"#92afc8",
-
-    "Green-feathered owl":"#a3b99a",
-
-    "Lavender owl":"#b9a5ce",
-
-    "Brown owl":"#8b6954",
-
-    "Deer":"#bd926c",
-
-    "Giraffe":"#d9b65c",
-
-    "Fox":"#d98c5b",
-
-    "Bunny":"#e7d6ca",
-
-    "Red panda":"#c77d5a",
-
-    "Hedgehog":"#b99a7c",
-
-    "Parrot":"#81b98b",
-
-    "Penguin":"#343e4b",
-
-    "Flamingo":"#e9a3b1",
-
-    "Duck":"#e8d68c",
-
-    "Turtle":"#8caa78",
-
-    "Whale":"#719bb7",
-
-    "Jellyfish":"#c7a5d8",
-
-    "Dolphin":"#87b3c6",
-
-    "Seal":"#a8a9a5",
-
-    "Otter":"#9b8069",
-
-    "Dragon":"#8da77e",
-
-    "Phoenix":"#d78b54",
-
-    "Unicorn":"#e5d8e9",
-
-    "Griffin":"#c6a57a",
-
-    "Pegasus":"#e8e1e7",
-
-    "Axolotl":"#e6a5ae"
-
-  };
-
-  return colors[name] || "#b49b84";
-
-}
-
-/* --------------------------------
-
-   CREATE ANIMAL
-
--------------------------------- */
-
-function createAnimal(name) {
-
-  const group = new THREE.Group();
-
-  const color = animalColor(name);
-
-  const isBird = [
-
-    "Great horned owl","Snowy owl",
-
-    "Blue-feathered owl","Green-feathered owl",
-
-    "Lavender owl","Brown owl","Parrot",
-
-    "Penguin","Flamingo","Duck","Phoenix","Griffin"
-
-  ].includes(name);
-
-  const isWater = [
-
-    "Whale","Jellyfish","Dolphin","Seal",
-
-    "Otter","Turtle","Axolotl"
-
-  ].includes(name);
-
-  const isFantasy = [
-
-    "Dragon","Phoenix","Unicorn","Griffin","Pegasus"
-
-  ].includes(name);
-
-  const isOwl = name.toLowerCase().includes("owl");
-
-  const isBunny = name === "Bunny";
-
-  const isDeer = name === "Deer";
-
-  const isFox = name === "Fox";
-
-  const isGiraffe = name === "Giraffe";
-
-  const isHedgehog = name === "Hedgehog";
-
-  const isTurtle = name === "Turtle";
-
-  const isWhale = name === "Whale";
-
-  const isJelly = name === "Jellyfish";
-
-  const isDragon = name === "Dragon";
-
-  const isUnicorn = name === "Unicorn";
-
-  const isPhoenix = name === "Phoenix";
-
-  const isGriffin = name === "Griffin";
-
-  const isPegasus = name === "Pegasus";
-
-  const isAxolotl = name === "Axolotl";
-
-  const isPenguin = name === "Penguin";
-
-  const isFlamingo = name === "Flamingo";
-
-  const isDuck = name === "Duck";
-
-  const isParrot = name === "Parrot";
-
-  /* Body */
-
-  const bodyWidth = isWhale ? 0.95 : 0.53;
-
-  const bodyHeight = isWhale ? 0.48 : 0.62;
-
-  sphere(
-
-    group,0,0.65,0,
-
-    bodyWidth,bodyHeight,0.42,color
-
-  );
-
-  /* Head */
-
-  const headColor = isPenguin ? "#333e4b" : color;
-
-  sphere(
-
-    group,0,1.13,0.08,
-
-    0.53,0.50,0.48,headColor
-
-  );
-
-  /* Belly */
-
-  if(!isOwl && !isWhale && !isJelly) {
-
-    sphere(
-
-      group,0,0.60,0.38,
-
-      0.36,0.38,0.13,
-
-      isPenguin ? "#f5eee2" :
-
-      isTurtle ? "#b9c69a" :
-
-      "#eee0cf"
-
-    );
-
-  }
-
-  /* Face */
-
-  if(isOwl || isBird) {
-
-    if(isOwl) {
-
-      for(const x of [-0.20,0.20]) {
-
-        sphere(group,x,1.16,0.43,
-
-          0.23,0.25,0.10,"#e9dfcf");
-
-      }
-
-      cone(group,0,0.91,0.53,
-
-        0.09,0.20,"#d6a45d");
-
-    }
-
-    if(isParrot) {
-
-      cone(group,0,0.99,0.53,
-
-        0.17,0.30,"#e6a65e");
-
-    }
-
-    if(isDuck) {
-
-      sphere(group,0,0.98,0.55,
-
-        0.20,0.09,0.12,"#e9a34f");
-
-    }
-
-    if(isPenguin) {
-
-      sphere(group,0,0.92,0.45,
-
-        0.29,0.38,0.10,"#fff8e9");
-
-    }
-
-    if(isFlamingo) {
-
-      cylinder(group,0,1.65,0.10,
-
-        0.09,0.10,0.70,color);
-
-      sphere(group,0,2.00,0.12,
-
-        0.24,0.20,0.23,color);
-
-      cone(group,0,1.86,0.32,
-
-        0.08,0.22,"#d77c91");
-
-    }
-
-  } else if(isWater) {
-
-    if(isWhale || name==="Dolphin") {
-
-      sphere(group,0,0.98,0.47,
-
-        0.28,0.18,0.18,color);
-
-    }
-
-    if(isAxolotl) {
-
-      for(const side of [-1,1]) {
-
-        for(let i=0;i<3;i++) {
-
-          sphere(
-
-            group,
-
-            side*(0.45+i*0.07),
-
-            1.12+i*0.09,
-
-            0.10,
-
-            0.10,0.08,0.08,
-
-            "#e98ca8"
-
-          );
-
-        }
-
-      }
-
-    }
-
-  }
-
-  /* Eyes */
-
-  if(!isFlamingo) eyes(group);
-
-  /* Ears */
-
-  if(isBunny) {
-
-    for(const x of [-0.28,0.28]) {
-
-      const ear = sphere(
-
-        group,x,1.65,0.04,
-
-        0.13,0.38,0.12,color
-
-      );
-
-      ear.rotation.z = x * -0.7;
-
-      sphere(
-
-        group,x,1.66,0.13,
-
-        0.07,0.28,0.035,"#edb7b5"
-
-      );
-
-    }
-
-  }
-
-  if(isFox || isDeer || isGiraffe || isHedgehog) {
-
-    for(const x of [-0.32,0.32]) {
-
-      cone(group,x,1.54,0.04,
-
-        0.15,0.38,color,x*1.4);
-
-    }
-
-  }
-
-  /* Deer antlers */
-
-  if(isDeer) {
-
-    for(const side of [-1,1]) {
-
-      cylinder(group,side*0.30,1.65,0.02,
-
-        0.045,0.06,0.40,"#c5a47a");
-
-      cylinder(group,side*0.42,1.84,0.02,
-
-        0.025,0.035,0.28,"#c5a47a");
-
-    }
-
-  }
-
-  /* Giraffe neck and spots */
-
-  if(isGiraffe) {
-
-    cylinder(group,0,1.60,0,
-
-      0.18,0.22,0.85,color);
-
-    for(let i=0;i<7;i++) {
-
-      sphere(
-
-        group,
-
-        Math.sin(i*2)*0.35,
-
-        0.48+(i%3)*0.28,
-
-        0.37,
-
-        0.08,0.09,0.04,
-
-        "#a66f3f"
-
-      );
-
-    }
-
-  }
-
-  /* Hedgehog spines */
-
-  if(isHedgehog) {
-
-    for(let i=0;i<24;i++) {
-
-      const angle = i*Math.PI*2/24;
-
-      cone(
-
-        group,
-
-        Math.cos(angle)*0.37,
-
-        0.75+Math.sin(angle)*0.38,
-
-        -0.08,
-
-        0.07,0.25,"#80614d",angle
-
-      );
-
-    }
-
-  }
-
-  /* Turtle shell */
-
-  if(isTurtle) {
-
-    sphere(group,0,0.90,-0.18,
-
-      0.62,0.35,0.40,"#617e57");
-
-    for(let i=0;i<5;i++) {
-
-      sphere(
-
-        group,
-
-        Math.sin(i*1.3)*0.34,
-
-        0.93,
-
-        Math.cos(i*1.3)*0.20-0.20,
-
-        0.16,0.12,0.12,
-
-        "#a1b28a"
-
-      );
-
-    }
-
-  }
-
-  /* Wings */
-
-  if(isBird || isFantasy) {
-
-    wing(group,-0.49,0.70,-0.12,
-
-      isPhoenix ? "#d98c4f" : color,-1);
-
-    wing(group,0.49,0.70,-0.12,
-
-      isPhoenix ? "#d98c4f" : color,1);
-
-  }
-
-  /* Dragon wings */
-
-  if(isDragon || isGriffin || isPegasus) {
-
-    for(const side of [-1,1]) {
-
-      const w = sphere(
-
-        group,side*0.65,1.05,-0.25,
-
-        0.38,0.48,0.09,
-
-        isDragon ? "#748f70" : "#e8dfe6"
-
-      );
-
-      w.rotation.z=side*0.5;
-
-    }
-
-  }
-
-  /* Fantasy horns */
-
-  if(isDragon || isUnicorn) {
-
-    cone(
-
-      group,0,1.68,0.02,
-
-      0.12,0.45,
-
-      isUnicorn ? "#e6c9df" : "#d8c6a2"
-
-    );
-
-  }
-
-  /* Dragon tail */
-
-  if(isDragon) {
-
-    const tail = sphere(
-
-      group,0.65,0.48,-0.18,
-
-      0.55,0.13,0.15,color
-
-    );
-
-    tail.rotation.z=-0.45;
-
-    cone(group,1.05,0.22,-0.18,
-
-      0.15,0.32,"#d4b98d");
-
-  }
-
-  /* Unicorn / Pegasus tail */
-
-  if(isUnicorn || isPegasus) {
-
-    sphere(group,0.55,0.50,-0.25,
-
-      0.30,0.13,0.15,"#d6b4d5");
-
-  }
-
-  /* Whale tail */
-
-  if(isWhale) {
-
-    for(const side of [-1,1]) {
-
-      sphere(
-
-        group,side*0.92,0.65,-0.05,
-
-        0.38,0.12,0.22,color
-
-      );
-
-    }
-
-  }
-
-  /* Jellyfish tentacles */
-
-  if(isJelly) {
-
-    for(let i=0;i<7;i++) {
-
-      cylinder(
-
-        group,
-
-        (i-3)*0.14,0.15,0,
-
-        0.025,0.035,0.75,
-
-        "#b89bcd"
-
-      );
-
-    }
-
-    sphere(group,0,0.90,0,
-
-      0.65,0.45,0.48,"#c4a4d5");
-
-  }
-
-  /* Animal legs */
-
-  if(!isWhale && !isJelly && !isFlamingo) {
-
-    for(const x of [-0.32,0.32]) {
-
-      for(const z of [-0.18,0.23]) {
-
-        cylinder(
-
-          group,x,0.25,z,
-
-          0.10,0.12,0.43,color
-
-        );
-
-      }
-
-    }
-
-  }
-
-  if(isFlamingo) {
-
-    for(const x of [-0.18,0.18]) {
-
-      cylinder(group,x,0.15,0,
-
-        0.035,0.035,0.75,"#d98e9e");
-
-    }
-
-  }
-
-  /* Small wings and fins for sea creatures */
-
-  if(isWhale || name==="Dolphin") {
-
-    for(const side of [-1,1]) {
-
-      const fin = sphere(
-
-        group,side*0.75,0.48,0,
-
-        0.30,0.10,0.20,color
-
-      );
-
-      fin.rotation.z=side*0.3;
-
-    }
-
-  }
-
-  /* Tail for land animals */
-
-  if(isFox || name==="Red panda" || name==="Otter") {
-
-    const tail=sphere(
-
-      group,0.60,0.55,-0.30,
-
-      0.45,0.15,0.15,
-
-      isFox ? "#f0e1d2" : color
-
-    );
-
-    tail.rotation.z=-0.35;
-
-  }
-
-  return group;
-
-}
-
-/* --------------------------------
-
-   PET GROWTH AND ANIMATION
-
--------------------------------- */
-
-let currentPetModel = null;
-
-let currentPetIdentity = "";
-
-function displayPet(animal,stage) {
-
-  const identity = animal+"-"+stage;
-
-  if(identity===currentPetIdentity) return;
-
-  currentPetIdentity=identity;
-
-  if(currentPetModel) {
-
-    scene.remove(currentPetModel);
-
-  }
-
-  currentPetModel=createAnimal(animal);
-
-  const sizes = {
-
-    Baby:0.72,
-
-    Juvenile:0.88,
-
-    Adult:1
-
-  };
-
-  const scale=sizes[stage] || 0.72;
-
-  currentPetModel.scale.setScalar(scale);
-
-  currentPetModel.position.y=0;
-
-  scene.add(currentPetModel);
-
-}
-
-/* Animation */
-
-let clock=new THREE.Clock();
-
-function animate() {
-
-  requestAnimationFrame(animate);
-
-  const t=clock.getElapsedTime();
-
-  if(currentPetModel) {
-
-    currentPetModel.position.y=
-
-      Math.sin(t*2)*0.045;
-
-    currentPetModel.rotation.y=
-
-      Math.sin(t*0.65)*0.55;
-
-  }
-
-  renderer.render(scene,camera);
-
-}
-
-animate();
-
-/* --------------------------------
-
-   ORIGINAL LITTLE PAWS GAME
-
--------------------------------- */
+/* ANIMALS */
 
 const animals = [
 
- {name:"Great horned owl",emoji:"🦉",group:"Owls"},
+ {name:"Great horned owl",emoji:"🦉",group:"Owls",color:"#aa8060"},
 
- {name:"Snowy owl",emoji:"🦉",group:"Owls"},
+ {name:"Snowy owl",emoji:"🦉",group:"Owls",color:"#eee9df"},
 
- {name:"Blue-feathered owl",emoji:"🦉",group:"Owls"},
+ {name:"Blue-feathered owl",emoji:"🦉",group:"Owls",color:"#92afc8"},
 
- {name:"Green-feathered owl",emoji:"🦉",group:"Owls"},
+ {name:"Green-feathered owl",emoji:"🦉",group:"Owls",color:"#a3b99a"},
 
- {name:"Lavender owl",emoji:"🦉",group:"Owls"},
+ {name:"Lavender owl",emoji:"🦉",group:"Owls",color:"#b9a5ce"},
 
- {name:"Brown owl",emoji:"🦉",group:"Owls"},
+ {name:"Brown owl",emoji:"🦉",group:"Owls",color:"#8b6954"},
 
- {name:"Deer",emoji:"🦌",group:"Land"},
+ {name:"Deer",emoji:"🦌",group:"Land",color:"#bd926c"},
 
- {name:"Giraffe",emoji:"🦒",group:"Land"},
+ {name:"Giraffe",emoji:"🦒",group:"Land",color:"#d9b65c"},
 
- {name:"Fox",emoji:"🦊",group:"Land"},
+ {name:"Fox",emoji:"🦊",group:"Land",color:"#d98c5b"},
 
- {name:"Bunny",emoji:"🐰",group:"Land"},
+ {name:"Bunny",emoji:"🐰",group:"Land",color:"#e7d6ca"},
 
- {name:"Red panda",emoji:"🐼",group:"Land"},
+ {name:"Red panda",emoji:"🐼",group:"Land",color:"#c77d5a"},
 
- {name:"Hedgehog",emoji:"🦔",group:"Land"},
+ {name:"Hedgehog",emoji:"🦔",group:"Land",color:"#b99a7c"},
 
- {name:"Parrot",emoji:"🦜",group:"Birds"},
+ {name:"Parrot",emoji:"🦜",group:"Birds",color:"#81b98b"},
 
- {name:"Penguin",emoji:"🐧",group:"Birds"},
+ {name:"Penguin",emoji:"🐧",group:"Birds",color:"#465565"},
 
- {name:"Flamingo",emoji:"🦩",group:"Birds"},
+ {name:"Flamingo",emoji:"🦩",group:"Birds",color:"#e9a3b1"},
 
- {name:"Duck",emoji:"🦆",group:"Birds"},
+ {name:"Duck",emoji:"🦆",group:"Birds",color:"#e8d68c"},
 
- {name:"Turtle",emoji:"🐢",group:"Ocean"},
+ {name:"Turtle",emoji:"🐢",group:"Ocean",color:"#8caa78"},
 
- {name:"Whale",emoji:"🐋",group:"Ocean"},
+ {name:"Whale",emoji:"🐋",group:"Ocean",color:"#719bb7"},
 
- {name:"Jellyfish",emoji:"🪼",group:"Ocean"},
+ {name:"Jellyfish",emoji:"🪼",group:"Ocean",color:"#c7a5d8"},
 
- {name:"Dolphin",emoji:"🐬",group:"Ocean"},
+ {name:"Dolphin",emoji:"🐬",group:"Ocean",color:"#87b3c6"},
 
- {name:"Seal",emoji:"🦭",group:"Ocean"},
+ {name:"Seal",emoji:"🦭",group:"Ocean",color:"#a8a9a5"},
 
- {name:"Otter",emoji:"🦦",group:"Ocean"},
+ {name:"Otter",emoji:"🦦",group:"Ocean",color:"#9b8069"},
 
- {name:"Dragon",emoji:"🐉",group:"Fantasy"},
+ {name:"Dragon",emoji:"🐉",group:"Fantasy",color:"#8da77e"},
 
- {name:"Phoenix",emoji:"🔥",group:"Fantasy"},
+ {name:"Phoenix",emoji:"🔥",group:"Fantasy",color:"#d78b54"},
 
- {name:"Unicorn",emoji:"🦄",group:"Fantasy"},
+ {name:"Unicorn",emoji:"🦄",group:"Fantasy",color:"#e5d8e9"},
 
- {name:"Griffin",emoji:"🦅",group:"Fantasy"},
+ {name:"Griffin",emoji:"🦅",group:"Fantasy",color:"#c6a57a"},
 
- {name:"Pegasus",emoji:"🐴",group:"Fantasy"},
+ {name:"Pegasus",emoji:"🐴",group:"Fantasy",color:"#e8e1e7"},
 
- {name:"Axolotl",emoji:"🦎",group:"Ocean"}
+ {name:"Axolotl",emoji:"🦎",group:"Ocean",color:"#e6a5ae"}
 
 ];
+
+/* CARE TASKS */
 
 const tasks = [
 
@@ -1551,6 +959,8 @@ const freshNeeds = () => ({
   thirst:85
 
 });
+
+/* SAVED GAME */
 
 let saved;
 
@@ -1608,6 +1018,34 @@ function pet() {
 
 }
 
+/* PET AGE */
+
+function ageDays(p) {
+
+  return Math.max(
+
+    0,
+
+    Math.floor((Date.now()-p.born)/86400000)
+
+  );
+
+}
+
+function stage(p) {
+
+  const age=ageDays(p);
+
+  if(age>=7) return "Adult";
+
+  if(age>=3) return "Juvenile";
+
+  return "Baby";
+
+}
+
+/* NEEDS */
+
 function updateNeeds() {
 
   const now=Date.now();
@@ -1646,63 +1084,507 @@ function updateNeeds() {
 
 }
 
-function ageDays(p) {
+/* 2D CHARACTER GENERATOR */
 
-  return Math.max(
+function createPetDrawing(animal) {
 
-    0,
+  const data=animals.find(a=>a.name===animal);
 
-    Math.floor((Date.now()-p.born)/86400000)
+  const color=data?.color || "#b49b84";
 
-  );
+  const owl=animal.toLowerCase().includes("owl");
+
+  const bunny=animal==="Bunny";
+
+  const deer=animal==="Deer";
+
+  const giraffe=animal==="Giraffe";
+
+  const fox=animal==="Fox";
+
+  const panda=animal==="Red panda";
+
+  const hedgehog=animal==="Hedgehog";
+
+  const bird=["Parrot","Penguin","Flamingo","Duck"].includes(animal);
+
+  const dragon=animal==="Dragon";
+
+  const unicorn=animal==="Unicorn";
+
+  const phoenix=animal==="Phoenix";
+
+  const griffin=animal==="Griffin";
+
+  const pegasus=animal==="Pegasus";
+
+  const jelly=animal==="Jellyfish";
+
+  const whale=animal==="Whale";
+
+  const turtle=animal==="Turtle";
+
+  const axolotl=animal==="Axolotl";
+
+  const dolphin=animal==="Dolphin";
+
+  const penguin=animal==="Penguin";
+
+  const seal=animal==="Seal";
+
+  const otter=animal==="Otter";
+
+  const flamingo=animal==="Flamingo";
+
+  const isWater=[
+
+    "Whale","Jellyfish","Dolphin","Seal","Otter","Axolotl"
+
+  ].includes(animal);
+
+  const ears = bunny ? `
+
+    <ellipse cx="67" cy="36" rx="12" ry="34"
+
+      fill="${color}" transform="rotate(-17 67 36)"/>
+
+    <ellipse cx="107" cy="36" rx="12" ry="34"
+
+      fill="${color}" transform="rotate(17 107 36)"/>
+
+    <ellipse cx="67" cy="36" rx="6" ry="25"
+
+      fill="#eeb8b6" transform="rotate(-17 67 36)"/>
+
+    <ellipse cx="107" cy="36" rx="6" ry="25"
+
+      fill="#eeb8b6" transform="rotate(17 107 36)"/>
+
+  ` : (fox || deer || giraffe || hedgehog) ? `
+
+    <path d="M60 75 L43 25 L79 58Z" fill="${color}"/>
+
+    <path d="M111 58 L147 25 L130 75Z" fill="${color}"/>
+
+    <path d="M51 49 L45 33 L66 59Z" fill="#efb8b0"/>
+
+    <path d="M120 59 L143 33 L126 49Z" fill="#efb8b0"/>
+
+  ` : owl || bird ? `
+
+    <path d="M57 64 Q43 8 72 38Z" fill="${color}"/>
+
+    <path d="M116 38 Q145 8 132 64Z" fill="${color}"/>
+
+  ` : `
+
+    <ellipse cx="65" cy="54" rx="14" ry="19" fill="${color}"/>
+
+    <ellipse cx="113" cy="54" rx="14" ry="19" fill="${color}"/>
+
+  `;
+
+  const wings = owl || bird || dragon || phoenix || griffin || pegasus ? `
+
+    <g class="pet-wing">
+
+      <path d="M48 111 Q8 79 12 133 Q20 153 53 145Z"
+
+        fill="${color}" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+
+      <path d="M132 111 Q172 79 168 133 Q160 153 127 145Z"
+
+        fill="${color}" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
+
+      <path d="M22 126 Q34 111 46 130 M145 130 Q158 111 161 126"
+
+        fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+
+    </g>
+
+  ` : "";
+
+  const tail = fox || panda || otter || dragon ? `
+
+    <g class="pet-tail">
+
+      <path d="M133 140 Q170 135 166 106 Q190 125 172 153 Q153 171 132 151Z"
+
+        fill="${color}"/>
+
+      ${fox ? '<path d="M166 106 Q190 125 172 153 Q160 161 151 154Z" fill="#fff1e6"/>' : ""}
+
+    </g>
+
+  ` : "";
+
+  const horns = deer ? `
+
+    <path d="M73 44 Q48 20 54 5 M58 22 L42 12 M127 44 Q152 20 146 5 M142 22 L158 12"
+
+      stroke="#a77d4c" stroke-width="5" fill="none"
+
+      stroke-linecap="round"/>
+
+  ` : dragon || unicorn ? `
+
+    <path d="M88 42 L99 1 L109 43Z"
+
+      fill="${unicorn ? "#ead4e7" : "#d7bd91"}"
+
+      stroke="#fff" stroke-opacity=".4"/>
+
+  ` : "";
+
+  const markings = owl ? `
+
+    <path d="M57 102 Q88 77 119 102"
+
+      fill="none" stroke="#fff0d9" stroke-width="5" stroke-linecap="round"/>
+
+    <path d="M65 143 Q88 158 111 143"
+
+      fill="none" stroke="#fff0d9" stroke-width="4"/>
+
+  ` : giraffe ? `
+
+    <circle cx="67" cy="130" r="6" fill="#a76e40"/>
+
+    <circle cx="112" cy="146" r="6" fill="#a76e40"/>
+
+    <circle cx="88" cy="119" r="5" fill="#a76e40"/>
+
+  ` : hedgehog ? `
+
+    <path d="M53 76 L44 40 L61 57 L67 30 L81 54 L95 27 L104 55 L125 39 L119 76Z"
+
+      fill="#82644f"/>
+
+  ` : penguin ? `
+
+    <ellipse cx="90" cy="131" rx="29" ry="37" fill="#fff6e9"/>
+
+  ` : turtle ? `
+
+    <ellipse cx="90" cy="137" rx="43" ry="27" fill="#688d5d"/>
+
+    <path d="M57 136 L90 111 L123 136 L90 160Z"
+
+      fill="none" stroke="#b4c49a" stroke-width="3"/>
+
+  ` : "";
+
+  const specialFace = jelly ? `
+
+    <path d="M48 112 Q90 138 132 112"
+
+      fill="none" stroke="#fff" stroke-width="5" opacity=".5"/>
+
+  ` : axolotl ? `
+
+    <path d="M55 86 Q31 58 42 47 M125 86 Q149 58 138 47"
+
+      stroke="#e98fa9" stroke-width="8" fill="none"
+
+      stroke-linecap="round"/>
+
+    <circle cx="42" cy="47" r="8" fill="#e98fa9"/>
+
+    <circle cx="138" cy="47" r="8" fill="#e98fa9"/>
+
+  ` : "";
+
+  const noseColor=bird || owl ? "#dba45e" : "#74564c";
+
+  const feet = isWater || jelly || whale ? "" : `
+
+    <g class="leg-left">
+
+      <path d="M70 157 L65 176" stroke="${color}"
+
+        stroke-width="10" stroke-linecap="round"/>
+
+      <ellipse cx="64" cy="177" rx="13" ry="6" fill="#dca58c"/>
+
+    </g>
+
+    <g class="leg-right">
+
+      <path d="M109 157 L114 176" stroke="${color}"
+
+        stroke-width="10" stroke-linecap="round"/>
+
+      <ellipse cx="115" cy="177" rx="13" ry="6" fill="#dca58c"/>
+
+    </g>
+
+  `;
+
+  const neck = flamingo ? `
+
+    <path d="M90 87 Q121 46 100 32"
+
+      stroke="${color}" stroke-width="15"
+
+      fill="none" stroke-linecap="round"/>
+
+  ` : "";
+
+  return `
+
+  <svg class="pet-doodle"
+
+       viewBox="0 0 180 195"
+
+       xmlns="http://www.w3.org/2000/svg"
+
+       role="img"
+
+       aria-label="${animal}">
+
+    <!-- Shadow -->
+
+    <ellipse cx="90" cy="184" rx="43" ry="7"
+
+      fill="#75886b" opacity=".17"/>
+
+    <!-- Tail -->
+
+    ${tail}
+
+    <!-- Ears -->
+
+    ${ears}
+
+    <!-- Wings -->
+
+    ${wings}
+
+    <!-- Neck -->
+
+    ${neck}
+
+    <!-- Main body -->
+
+    <ellipse cx="90" cy="137" rx="${whale ? 58 : 48}"
+
+      ry="${whale ? 31 : 42}" fill="${color}"/>
+
+    <!-- Belly -->
+
+    ${!owl && !bird && !jelly ? `
+
+      <ellipse cx="90" cy="144" rx="28" ry="29"
+
+        fill="#fff0df" opacity=".9"/>
+
+    ` : ""}
+
+    <!-- Head -->
+
+    <circle cx="90" cy="91" r="43" fill="${color}"/>
+
+    <!-- Head details -->
+
+    ${horns}
+
+    ${markings}
+
+    ${specialFace}
+
+    <!-- Face patches -->
+
+    ${owl ? `
+
+      <ellipse cx="72" cy="89" rx="18" ry="22" fill="#f8eee0"/>
+
+      <ellipse cx="108" cy="89" rx="18" ry="22" fill="#f8eee0"/>
+
+    ` : ""}
+
+    <!-- Eyes -->
+
+    <g class="eye-blink">
+
+      <ellipse cx="75" cy="91" rx="7" ry="10" fill="#fff"/>
+
+      <ellipse cx="105" cy="91" rx="7" ry="10" fill="#fff"/>
+
+      <ellipse cx="77" cy="93" rx="4" ry="7" fill="#453b36"/>
+
+      <ellipse cx="107" cy="93" rx="4" ry="7" fill="#453b36"/>
+
+      <circle cx="78" cy="89" r="2.3" fill="#fff"/>
+
+      <circle cx="108" cy="89" r="2.3" fill="#fff"/>
+
+    </g>
+
+    <!-- Cheeks -->
+
+    <ellipse cx="59" cy="109" rx="10" ry="6"
+
+      fill="#f0a9a6" opacity=".65"/>
+
+    <ellipse cx="121" cy="109" rx="10" ry="6"
+
+      fill="#f0a9a6" opacity=".65"/>
+
+    <!-- Nose / beak -->
+
+    ${bird || owl ? `
+
+      <path d="M84 103 L96 103 L90 114Z"
+
+        fill="${noseColor}"/>
+
+    ` : `
+
+      <ellipse cx="90" cy="107" rx="5" ry="4"
+
+        fill="${noseColor}"/>
+
+    `}
+
+    <!-- Smile -->
+
+    <path d="M90 111 Q84 119 79 113 M90 111 Q96 119 101 113"
+
+      fill="none" stroke="#74564c"
+
+      stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Feet -->
+
+    ${feet}
+
+    <!-- Decorative sparkle -->
+
+    <path d="M143 67 L147 57 L151 67 L161 71 L151 75 L147 85 L143 75 L133 71Z"
+
+      fill="#fff5d7" opacity=".85"/>
+
+  </svg>
+
+  `;
 
 }
 
-function stage(p) {
+/* CHARACTER ANIMATION */
 
-  const age=ageDays(p);
+let playingTimer=null;
 
-  if(age>=7) return "Adult";
-
-  if(age>=3) return "Juvenile";
-
-  return "Baby";
-
-}
-
-function render() {
-
-  updateNeeds();
-
-  const p=pet();
-
-  const age=ageDays(p);
+function displayPet(p) {
 
   const currentStage=stage(p);
 
-  /* NEW 3D PET DISPLAY */
+  const size={
 
-  displayPet(p.animal,currentStage);
+    Baby:0.80,
 
-  document.getElementById("petName").textContent=p.name;
+    Juvenile:0.92,
 
-  document.getElementById("petStage").textContent=
+    Adult:1.05
 
-    currentStage+" "+p.animal+" · "+age+" days old";
+  }[currentStage];
 
-  document.getElementById("petTabs").innerHTML=
+  const petArt=document.getElementById("petArt");
 
-    family.map((x,i)=>
+  petArt.innerHTML=`
 
-      `<button class="pet-tab ${i===active?"selected":""}"
+    <button
 
-      onclick="selectPet(${i})">
+      class="pet-character"
 
-      ${x.emoji} ${escapeText(x.name)}
+      id="animatedPet"
 
-      </button>`
+      aria-label="Tap to play with ${escapeText(p.name)}"
 
-    ).join("");
+      onclick="playWithPet()">
+
+      <span class="play-heart">💗</span>
+
+      <div style="
+
+        width:100%;
+
+        height:100%;
+
+        transform:scale(${size});
+
+        transform-origin:bottom center;
+
+      ">
+
+        ${createPetDrawing(p.animal)}
+
+      </div>
+
+    </button>
+
+  `;
+
+}
+
+function playWithPet() {
+
+  const character=document.getElementById("animatedPet");
+
+  const p=pet();
+
+  if(!character) return;
+
+  character.classList.add("playing");
+
+  document.getElementById("message").textContent=
+
+    p.name+" is having so much fun! ♡";
+
+  p.happiness=Math.min(100,p.happiness+5);
+
+  save();
+
+  renderStatsOnly();
+
+  clearTimeout(playingTimer);
+
+  playingTimer=setTimeout(()=>{
+
+    character.classList.remove("playing");
+
+    document.getElementById("message").textContent=
+
+      p.name+" loved playing with you! ♡";
+
+  },3000);
+
+}
+
+/* ESCAPE TEXT */
+
+function escapeText(s) {
+
+  return String(s).replace(/[&<>"']/g,c=>({
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
+  }[c]));
+
+}
+
+/* STATS DISPLAY */
+
+function renderStatsOnly() {
+
+  const p=pet();
 
   const stats=[
 
@@ -1724,23 +1606,61 @@ function render() {
 
       `<div>
 
-      <div class="stat-top">
+        <div class="stat-top">
 
-      <span>${emoji} ${label}</span>
+          <span>${emoji} ${label}</span>
 
-      <span>${Math.round(p[key])}%</span>
+          <span>${Math.round(p[key])}%</span>
 
-      </div>
+        </div>
 
-      <div class="track">
+        <div class="track">
 
-      <div class="fill" style="width:${p[key]}%"></div>
+          <div class="fill" style="width:${p[key]}%"></div>
 
-      </div>
+        </div>
 
       </div>`
 
     ).join("");
+
+}
+
+/* MAIN RENDER */
+
+function render() {
+
+  updateNeeds();
+
+  const p=pet();
+
+  const age=ageDays(p);
+
+  const currentStage=stage(p);
+
+  displayPet(p);
+
+  document.getElementById("petName").textContent=p.name;
+
+  document.getElementById("petStage").textContent=
+
+    currentStage+" "+p.animal+" · "+age+" days old";
+
+  document.getElementById("petTabs").innerHTML=
+
+    family.map((x,i)=>
+
+      `<button class="pet-tab ${i===active?"selected":""}"
+
+        onclick="selectPet(${i})">
+
+        ${x.emoji} ${escapeText(x.name)}
+
+      </button>`
+
+    ).join("");
+
+  renderStatsOnly();
 
   const done=p.completed||[];
 
@@ -1754,19 +1674,29 @@ function render() {
 
       const finished=done.includes(t.id);
 
-      return `<button class="care-button ${finished?"done":""}"
+      return `
 
-      ${finished?"disabled":""}
+        <button
 
-      onclick="completeTask('${t.id}')">
+          class="care-button ${finished?"done":""}"
 
-      <span class="emoji">${finished?"✓":t.emoji}</span>
+          ${finished?"disabled":""}
 
-      ${t.name}<br>
+          onclick="completeTask('${t.id}')">
 
-      ${finished?"Completed":"Daily task"}
+          <span class="emoji">
 
-      </button>`;
+            ${finished?"✓":t.emoji}
+
+          </span>
+
+          ${t.name}<br>
+
+          ${finished?"Completed":"Daily task"}
+
+        </button>
+
+      `;
 
     }).join("");
 
@@ -1776,9 +1706,9 @@ function render() {
 
       `<button class="pet-tab"
 
-      onclick="selectPet(${i})">
+        onclick="selectPet(${i})">
 
-      ${x.emoji} ${escapeText(x.name)} · ${stage(x)}
+        ${x.emoji} ${escapeText(x.name)} · ${stage(x)}
 
       </button>`
 
@@ -1788,23 +1718,7 @@ function render() {
 
 }
 
-function escapeText(s) {
-
-  return String(s).replace(/[&<>"']/g,c=>({
-
-    "&":"&amp;",
-
-    "<":"&lt;",
-
-    ">":"&gt;",
-
-    '"':"&quot;",
-
-    "'":"&#39;"
-
-  }[c]));
-
-}
+/* COMPLETE DAILY TASK */
 
 function completeTask(id) {
 
@@ -1832,13 +1746,27 @@ function completeTask(id) {
 
   }
 
-  document.getElementById("taskMessage").textContent=
+  if(id==="play") {
 
-    p.name+" loved that! "+task.emoji;
+    document.getElementById("message").textContent=
+
+      p.name+" had so much fun playing! ♡";
+
+    playWithPet();
+
+  } else {
+
+    document.getElementById("taskMessage").textContent=
+
+      p.name+" loved that! "+task.emoji;
+
+  }
 
   render();
 
 }
+
+/* SWITCH PET */
 
 function selectPet(i) {
 
@@ -1848,11 +1776,11 @@ function selectPet(i) {
 
     "You're visiting "+pet().name+"! ♡";
 
-  currentPetIdentity="";
-
   render();
 
 }
+
+/* SELECT ANIMAL */
 
 function chooseAnimal(name) {
 
@@ -1876,29 +1804,33 @@ function chooseAnimal(name) {
 
 }
 
+/* BUILD ADOPTION GRID */
+
 function buildAnimalGrid() {
 
   document.getElementById("animalGrid").innerHTML=
 
     animals.map(a=>
 
-      `<button class="animal-option
+      `<button
 
-      ${a.name===selectedAnimal?"selected":""}"
+        class="animal-option ${a.name===selectedAnimal?"selected":""}"
 
-      data-name="${a.name}"
+        data-name="${a.name}"
 
-      onclick="chooseAnimal('${a.name}')">
+        onclick="chooseAnimal('${a.name}')">
 
-      <span class="emoji">${a.emoji}</span>
+        <span class="emoji">${a.emoji}</span>
 
-      ${a.name}
+        ${a.name}
 
       </button>`
 
     ).join("");
 
 }
+
+/* ADOPT */
 
 function adopt() {
 
@@ -1916,11 +1848,7 @@ function adopt() {
 
   }
 
-  const animal=animals.find(
-
-    a=>a.name===selectedAnimal
-
-  );
+  const animal=animals.find(a=>a.name===selectedAnimal);
 
   family.push({
 
@@ -1952,13 +1880,11 @@ function adopt() {
 
     "Welcome to the family, "+name+"! ♡";
 
-  currentPetIdentity="";
-
   render();
 
 }
 
-/* Make functions available to HTML buttons */
+/* START GAME */
 
 window.adopt=adopt;
 
@@ -1967,6 +1893,8 @@ window.selectPet=selectPet;
 window.chooseAnimal=chooseAnimal;
 
 window.completeTask=completeTask;
+
+window.playWithPet=playWithPet;
 
 buildAnimalGrid();
 
