@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf3e8">
+<title>Little Paws — Cozy Animal Sanctuary</title>
+<style>
+:root{--ink:#405343;--muted:#7d8c7c;--green:#789b79;--green-dark:#55785b;--sage:#dce9d8;--cream:#fbfaf3;--paper:#fffefa;--line:#e6eadf;--peach:#f3d9c8;--gold:#ead9a8;--shadow:0 12px 34px rgba(63,82,59,.09)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#edf2e9;color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,sans-serif}button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid #9ebd98;outline-offset:3px}
+.app{max-width:1180px;margin:0 auto;min-height:100vh;padding:22px 24px 34px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:14px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;border-radius:17px;background:#dce9d8;display:grid;place-items:center;font-size:27px;box-shadow:inset 0 0 0 1px #cfddca}.brand h1{font-size:22px;line-height:1.05;margin:0;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:5px;font-weight:750}.top-actions{display:flex;gap:8px;align-items:center}.pill{background:var(--paper);border:1px solid var(--line);padding:9px 13px;border-radius:99px;font-size:12px;font-weight:750;color:#687b68}.nav{display:flex;gap:8px;padding:6px;background:#e4ebdf;border-radius:17px;width:max-content;margin-bottom:20px}.nav button{background:transparent;padding:11px 18px;border-radius:12px;color:#738371;font-size:13px;font-weight:800}.nav button.active{background:var(--paper);color:var(--green-dark);box-shadow:0 3px 10px rgba(50,70,48,.07)}.page{display:none}.page.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:4px 0 15px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#91a18d;font-weight:850}.section-head h2{margin:4px 0 0;font-size:25px;letter-spacing:-.8px}.subtle{color:var(--muted);font-size:13px}.home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(275px,.85fr);gap:18px}.habitat-card,.panel,.animal-card,.custom-card{background:var(--paper);border:1px solid #e8ecdf;border-radius:23px;box-shadow:var(--shadow)}.habitat-card{overflow:hidden}.habitat-top{display:flex;justify-content:space-between;align-items:center;padding:17px 19px 12px}.habitat-top h3{margin:0;font-size:16px}.habitat-top span{font-size:11px;color:#879582}.habitat{height:350px;position:relative;overflow:hidden;background:linear-gradient(#e7f0df 0%,#e8f0e1 50%,#cbdcba 51%,#c4d7b3 100%);touch-action:pan-y}.habitat.night{background:linear-gradient(#26364f 0%,#34435b 50%,#657b70 51%,#566f62 100%);transition:background 1.2s}.habitat.night .sun{background:#f4edcf;box-shadow:0 0 0 12px rgba(244,237,207,.12)}.habitat.night .cloud{opacity:.12}.habitat.night .tree{filter:brightness(.55)}.habitat.night .flower{filter:brightness(.65)}.habitat.night .habitat-caption{background:rgba(31,48,65,.72);color:#f1f0df} .fetch-ball{position:absolute;z-index:5;left:50%;top:69%;font-size:25px;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 2px #667b60)}.fetch-ball.visible{opacity:1}.sun{position:absolute;width:60px;height:60px;border-radius:50%;background:#f4e5b5;top:30px;right:12%;box-shadow:0 0 0 12px rgba(244,229,181,.18)}.cloud{position:absolute;width:78px;height:22px;background:rgba(255,255,255,.65);border-radius:30px;top:72px;left:15%}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;bottom:4px}.cloud:before{width:31px;height:31px;left:12px}.cloud:after{width:24px;height:24px;left:38px}.hill{position:absolute;bottom:35px;width:75%;height:130px;background:#b8d0a8;border-radius:50% 50% 0 0;left:-10%;opacity:.8}.hill.two{left:43%;width:80%;height:115px;background:#adc79e}.ground{position:absolute;bottom:0;height:76px;width:100%;background:linear-gradient(#b8d3a7,#a8c398)}.flower{position:absolute;bottom:45px;font-size:18px;filter:drop-shadow(0 2px 1px #8fa982)}.tree{position:absolute;bottom:52px;font-size:65px;opacity:.9}.habitat-caption{position:absolute;left:17px;bottom:13px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.65);border-radius:99px;padding:7px 11px;font-size:10px;font-weight:800;color:#657b62}.pet-stage{position:absolute;inset:0;display:block}.pet-stage canvas{width:100%;height:100%;display:block}.pet-bubble{position:absolute;top:15px;left:50%;transform:translateX(-50%);padding:7px 12px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.7);border-radius:99px;font-size:11px;color:#647761;white-space:nowrap;opacity:0;transition:opacity .3s}.pet-bubble.show{opacity:1}.habitat-controls{display:flex;gap:8px;padding:13px 15px;flex-wrap:wrap}.action{background:#edf3e9;border:1px solid #e2eadf;color:#59735a;padding:10px 13px;border-radius:13px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px;transition:transform .15s,background .15s}.action:hover{transform:translateY(-2px);background:#e3eddf}.action.primary{background:#6f956f;color:white;border-color:#6f956f}.action:disabled{opacity:.4;cursor:not-allowed;transform:none}.side-stack{display:flex;flex-direction:column;gap:14px}.panel{padding:17px}.pet-title{display:flex;align-items:center;gap:12px}.pet-avatar{width:48px;height:48px;border-radius:16px;background:#edf3e8;display:grid;place-items:center;font-size:27px}.pet-title h3{margin:0;font-size:16px}.pet-title p{margin:4px 0 0;font-size:11px;color:var(--muted)}.stage-tag{margin-left:auto;background:#f6efdc;color:#967d43;border-radius:99px;padding:6px 9px;font-size:10px;font-weight:850}.needs{margin-top:17px;display:grid;gap:13px}.need-row{display:grid;grid-template-columns:85px 1fr 30px;align-items:center;gap:9px}.need-name{font-size:11px;font-weight:800;color:#72816e}.bar{height:9px;border-radius:99px;background:#edf0e9;overflow:hidden}.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9fbd8d,#6f9a72);transition:width .35s}.need-value{text-align:right;font-size:10px;color:#92a08d;font-weight:800}.care-note{background:#f6f7ef;border-radius:13px;padding:11px 12px;font-size:11px;line-height:1.5;color:#778575;margin-top:14px}.collection-mini{display:flex;align-items:center;justify-content:space-between}.collection-mini h3{font-size:13px;margin:0}.collection-mini span{font-size:11px;color:#84917f}.mini-pets{display:flex;gap:8px;margin-top:12px}.mini-pet{width:42px;height:42px;border-radius:14px;background:#f1f4eb;display:grid;place-items:center;font-size:22px;border:1px solid #e8ecdf}.mini-pet.selected{outline:2px solid #8eae85}.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.animal-card{padding:13px;cursor:pointer;transition:transform .18s,border .18s;position:relative}.animal-card:hover{transform:translateY(-3px)}.animal-card.selected{border:2px solid #8eae85;padding:12px}.animal-art{height:142px;border-radius:16px;background:linear-gradient(#edf3e7,#e1ebd9);display:grid;place-items:center;position:relative;overflow:hidden}.animal-art canvas{width:100%;height:100%}.animal-card h3{font-size:14px;margin:11px 0 4px}.animal-card p{font-size:11px;color:var(--muted);margin:0}.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:11px}.tiny-tag{font-size:9px;font-weight:850;color:#81927b;background:#f0f4eb;padding:5px 8px;border-radius:99px}.selected-label{font-size:9px;color:#5d805e;font-weight:900}.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.custom-card{padding:17px}.custom-card h3{font-size:15px;margin:0 0 4px}.custom-card>p{font-size:11px;color:var(--muted);margin:0 0 15px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.option{border:1px solid var(--line);border-radius:14px;padding:10px 7px;background:#fffefa;text-align:center;font-size:11px;font-weight:800}.option .swatch{height:48px;border-radius:10px;margin-bottom:7px;display:grid;place-items:center;font-size:24px}.option.chosen{border:2px solid #8eae85;padding:9px 6px;background:#f7faf4}.modal-backdrop{position:fixed;inset:0;background:rgba(44,59,43,.32);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(480px,100%);background:#fffefa;border-radius:24px;padding:20px;box-shadow:0 20px 70px rgba(35,49,33,.22)}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:19px}.close{width:32px;height:32px;border-radius:50%;background:#f0f3eb;font-size:18px}.bath-area{height:210px;margin:15px 0;border-radius:17px;background:linear-gradient(#e9f2e8,#d7e8df);position:relative;display:grid;place-items:center;overflow:hidden}.bath-pet{font-size:96px;filter:drop-shadow(0 7px 5px rgba(50,70,50,.12));transition:filter .3s}.bath-pet.soapy:after{content:"";}.bath-tools{display:flex;gap:9px}.bath-tools button{flex:1;justify-content:center}.bath-status{font-size:12px;color:#7b8977;text-align:center;min-height:18px;margin:12px 0 0}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#405b43;color:white;padding:11px 16px;border-radius:99px;font-size:12px;font-weight:800;z-index:40;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.footer-note{text-align:center;color:#9aa697;font-size:10px;margin-top:22px}.empty-lock{position:absolute;inset:0;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:23px}
+
+/* Little Paws: layered storybook sanctuary environment */
+.habitat{isolation:isolate;height:410px;background:linear-gradient(180deg,#cfe4df 0%,#e8efda 47%,#b8d09f 48%,#9fbe8d 100%);border-top:1px solid rgba(255,255,255,.55)}
+.habitat:after{content:"";position:absolute;inset:auto 0 0;height:42px;z-index:6;pointer-events:none;background:linear-gradient(0deg,rgba(94,125,76,.22),transparent)}
+.sky-glow{position:absolute;inset:0 0 42%;background:radial-gradient(ellipse at 72% 22%,rgba(255,247,205,.55),transparent 35%),linear-gradient(180deg,rgba(255,255,255,.18),transparent);pointer-events:none}
+.sun{z-index:0;width:66px;height:66px;top:34px;right:14%;background:radial-gradient(circle at 35% 30%,#fff6d5,#f5d99b 72%);box-shadow:0 0 0 13px rgba(255,241,194,.22),0 0 44px rgba(255,240,190,.42)}
+.cloud{z-index:1;top:78px;left:13%;opacity:.8;filter:drop-shadow(0 5px 4px rgba(117,145,139,.09));animation:cloud-drift 32s ease-in-out infinite alternate}
+.cloud-two{top:125px;left:auto;right:34%;transform:scale(.68);opacity:.48;animation-duration:42s}
+@keyframes cloud-drift{to{translate:24px 0}}
+.distant-mountains{position:absolute;left:-5%;right:-5%;bottom:35%;height:105px;background:linear-gradient(145deg,transparent 0 24%,#b9d0bd 24.5% 42%,transparent 42.5%),linear-gradient(35deg,transparent 0 52%,#c5d8c2 52.5% 72%,transparent 72.5%);opacity:.7}
+.hill{z-index:1;bottom:34px;height:145px;width:82%;left:-12%;background:linear-gradient(180deg,#a9c99c,#9ebf8d);box-shadow:inset 0 9px 20px rgba(255,255,255,.12)}
+.hill.two{left:38%;width:82%;height:127px;background:linear-gradient(180deg,#a2c18f,#91b47e)}
+.ground{z-index:2;height:92px;background:linear-gradient(180deg,#a8c88f 0%,#8fb47b 55%,#82a96e 100%);box-shadow:inset 0 8px 18px rgba(255,255,255,.2)}
+.scene-tree{position:absolute;z-index:2;bottom:75px;width:105px;height:205px;filter:drop-shadow(7px 8px 5px rgba(66,91,58,.13))}
+.scene-tree i{position:absolute;bottom:0;left:44px;width:19px;height:105px;border-radius:12px;background:linear-gradient(90deg,#765b45,#a17b56 48%,#6f5844)}
+.scene-tree b,.scene-tree em{position:absolute;display:block;border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 35% 28%,#a9c98e,#6f9b69 72%,#527c56);box-shadow:inset -8px -8px 0 rgba(52,96,57,.12)}
+.scene-tree b{width:100px;height:104px;left:3px;top:20px}.scene-tree em{width:80px;height:82px;left:16px;top:0;background:radial-gradient(circle at 34% 28%,#bad49b,#83ad76 70%,#648e62)}
+.tree-left{left:1%;transform:scale(1.02)}.tree-right{right:1%;transform:scale(.78);transform-origin:bottom right;bottom:76px}
+.wood-fence{position:absolute;z-index:2;right:17%;bottom:82px;width:30%;height:48px;border-top:7px solid #a9825e;border-bottom:7px solid #a9825e;transform:perspective(90px) rotateX(-5deg);opacity:.72}
+.wood-fence i{position:absolute;top:-15px;bottom:-15px;width:8px;border-radius:5px;background:linear-gradient(90deg,#89694d,#c39b70,#89694d)}.wood-fence i:nth-child(1){left:4%}.wood-fence i:nth-child(2){left:27%}.wood-fence i:nth-child(3){left:50%}.wood-fence i:nth-child(4){left:73%}.wood-fence i:nth-child(5){left:96%}
+.winding-path{position:absolute;z-index:2;bottom:-27px;left:36%;width:35%;height:115px;background:linear-gradient(90deg,#cbbd9e,#e1d4b5 48%,#c6b893);clip-path:polygon(35% 0,68% 0,100% 100%,0 100%);opacity:.82;filter:drop-shadow(0 -3px 3px rgba(92,105,70,.12))}
+.pond{position:absolute;z-index:2;right:22%;bottom:23px;width:150px;height:42px;border-radius:50%;background:radial-gradient(ellipse at 48% 30%,#b9e0dc,#78b8b3 65%,#5e9994);border:4px solid rgba(225,232,197,.85);box-shadow:0 4px 0 rgba(86,119,77,.18),inset 0 4px 7px rgba(255,255,255,.4)}
+.pond span{position:absolute;height:2px;width:23px;border-radius:5px;background:rgba(255,255,255,.55);top:12px;left:25px}.pond span:nth-child(2){left:78px;top:22px;width:30px}.pond span:nth-child(3){left:112px;top:10px;width:13px}
+.log{position:absolute;z-index:3;bottom:73px;left:19%;width:92px;height:20px;border-radius:14px;background:linear-gradient(#bd946b,#8c694c);transform:rotate(-7deg);box-shadow:0 5px 5px rgba(67,81,54,.15)}.log i{position:absolute;right:4px;top:3px;width:13px;height:13px;border:2px solid #d8b38a;border-radius:50%}.log b{position:absolute;inset:4px 13px;border-top:2px solid rgba(255,226,184,.38)}
+.mushroom{position:absolute;z-index:3;bottom:70px;width:22px;height:27px}.mushroom i{position:absolute;bottom:0;left:8px;width:8px;height:15px;border-radius:5px;background:#f4e8cc}.mushroom b{position:absolute;top:0;left:0;width:22px;height:13px;border-radius:15px 15px 5px 5px;background:#d88d78;box-shadow:inset 0 3px rgba(255,255,255,.35)}.mushroom-one{left:13%;transform:scale(1.2)}.mushroom-two{right:13%;bottom:61px;transform:scale(.8)}
+.flower{z-index:3;bottom:57px;font-size:21px;filter:drop-shadow(0 3px 2px rgba(65,89,55,.18));animation:flower-sway 4s ease-in-out infinite alternate}.flower-one{left:25%}.flower-two{left:39%;bottom:48px}.flower-three{left:77%;bottom:56px}.flower-four{left:89%;bottom:46px}.flower-five{left:57%;bottom:44px;font-size:17px}@keyframes flower-sway{to{transform:rotate(8deg) translateY(-2px)}}
+.grass-tuft{position:absolute;z-index:3;bottom:48px;color:#668e5d;font-size:46px;transform:rotate(-35deg)}.tuft-one{left:8%}.tuft-two{left:68%;bottom:39px}.tuft-three{right:6%;bottom:45px}
+.foreground-plants{position:absolute;z-index:5;left:0;right:0;bottom:0;height:43px;display:flex;align-items:flex-end;justify-content:space-around;opacity:.85;pointer-events:none}.foreground-plants span{font-size:27px;filter:drop-shadow(0 2px 2px rgba(55,84,48,.2));transform:rotate(var(--r,0deg))}.foreground-plants span:nth-child(2){--r:-18deg}.foreground-plants span:nth-child(3){--r:16deg}.foreground-plants span:nth-child(4){--r:-10deg}
+.fireflies{position:absolute;z-index:3;inset:18% 10% 28%;pointer-events:none;opacity:0}.fireflies i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6bd;box-shadow:0 0 12px 4px rgba(255,241,165,.55);animation:firefly 4s ease-in-out infinite}.fireflies i:nth-child(1){left:22%;top:35%}.fireflies i:nth-child(2){left:48%;top:60%;animation-delay:1s}.fireflies i:nth-child(3){left:72%;top:28%;animation-delay:2s}.fireflies i:nth-child(4){left:83%;top:70%;animation-delay:.5s}.fireflies i:nth-child(5){left:35%;top:75%;animation-delay:1.6s}@keyframes firefly{50%{opacity:.25;transform:translate(9px,-12px)}}
+.pet-stage{z-index:4}.pet-stage canvas{filter:drop-shadow(0 7px 4px rgba(54,76,47,.12))}.pet-bubble{z-index:9}.habitat-caption{z-index:9}
+.habitat.night{background:linear-gradient(180deg,#263852 0%,#53677a 46%,#647d68 47%,#425d4a 100%)}.habitat.night .sky-glow{background:radial-gradient(ellipse at 75% 19%,rgba(233,238,220,.18),transparent 36%)}.habitat.night .sun{background:radial-gradient(circle at 35% 30%,#fffde6,#e5e6d1 72%);box-shadow:0 0 0 13px rgba(236,240,218,.1),0 0 35px rgba(230,239,215,.25)}.habitat.night .hill{background:linear-gradient(#617c69,#4f6b58)}.habitat.night .hill.two{background:linear-gradient(#58745f,#435d4d)}.habitat.night .ground{background:linear-gradient(#567653,#3e6047)}.habitat.night .fireflies{opacity:1}.habitat.night .flower,.habitat.night .scene-tree,.habitat.night .mushroom{filter:brightness(.7)}
+.habitat[data-style="flower"]{background:linear-gradient(#d9e9e6 0%,#eff0d9 47%,#c3d8a9 48%,#a4c58b 100%)}.habitat[data-style="flower"] .flower{font-size:25px}.habitat[data-style="flower"] .ground{background:linear-gradient(#b8d58f,#8fb776)}
+.habitat[data-style="sunny"]{background:linear-gradient(#bfe4ed 0%,#eaf2d5 47%,#c9dfa0 48%,#a9c77f 100%)}.habitat[data-style="sunny"] .sun{transform:scale(1.12)}.habitat[data-style="sunny"] .ground{background:linear-gradient(#c3d99a,#9fbe78)}
+.habitat[data-style="night"]{background:linear-gradient(#263852 0%,#53677a 46%,#647d68 47%,#425d4a 100%)}.habitat[data-style="night"] .fireflies{opacity:1}
+@media(max-width:800px){.habitat{height:365px}.scene-tree{transform:scale(.78);transform-origin:bottom left}.tree-right{transform:scale(.62);transform-origin:bottom right}.pond{right:18%;width:115px}.wood-fence{right:14%;width:34%}}
+
+@media(max-width:800px){.app{padding:15px 13px 28px}.home-grid{grid-template-columns:1fr}.habitat{height:320px}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.custom-grid{grid-template-columns:1fr}.brand h1{font-size:19px}.nav{width:100%;justify-content:space-between}.nav button{padding:10px 12px;flex:1}.section-head h2{font-size:22px}}
+@media(max-width:390px){.collection-grid{gap:9px}.animal-art{height:120px}.nav button{font-size:11px;padding:10px 7px}.pill{display:none}.habitat{height:285px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">🌿</div><div><h1>Little Paws</h1><small>your cozy little sanctuary</small></div></div>
+ <div class="top-actions"><span class="pill" id="dayLabel">☀ Day 1</span><span class="pill">♡ <span id="heartCount">0</span> hearts</span></div>
+</header>
+<nav class="nav" aria-label="Main navigation">
+ <button class="active" data-page="home">⌂ Home</button><button data-page="collection">♡ My animals</button><button data-page="customize">✿ Customize</button>
+</nav>
+
+<main>
+<section class="page active" id="page-home">
+ <div class="section-head"><div><div class="eyebrow">A little place to call home</div><h2>Spend time together</h2></div><div class="subtle" id="welcomeText">Your sanctuary is peaceful today.</div></div>
+ <div class="home-grid">
+  <div class="habitat-card">
+   <div class="habitat-top"><div><h3 id="habitatName">Woodland nook</h3><span id="habitatWeather">A soft breeze and birdsong</span></div><span id="habitatTime">☀ Morning</span></div>
+   <div class="habitat woodland-scene" id="habitat">
+    <div class="sky-glow"></div><div class="sun"></div><div class="cloud cloud-two"></div><div class="cloud"></div>
+    <div class="distant-mountains"></div><div class="hill"></div><div class="hill two"></div>
+    <div class="scene-tree tree-left"><i></i><b></b><em></em></div><div class="scene-tree tree-right"><i></i><b></b><em></em></div>
+    <div class="wood-fence"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ground"></div><div class="winding-path"></div><div class="pond"><span></span><span></span><span></span></div>
+    <div class="log"><i></i><b></b></div><div class="mushroom mushroom-one"><i></i><b></b></div><div class="mushroom mushroom-two"><i></i><b></b></div>
+    <span class="flower flower-one">🌼</span><span class="flower flower-two">🌷</span><span class="flower flower-three">🌸</span><span class="flower flower-four">🌿</span><span class="flower flower-five">🌺</span>
+    <span class="grass-tuft tuft-one">⌁</span><span class="grass-tuft tuft-two">⌁</span><span class="grass-tuft tuft-three">⌁</span>
+    <div class="fireflies"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fetch-ball" id="fetchBall">🎾</div><div class="pet-stage"><canvas id="mainPet" aria-label="Your animated pet"></canvas></div>
+    <div class="foreground-plants"><span>🌱</span><span>🌿</span><span>🍃</span><span>🌱</span><span>🌾</span></div>
+    <div class="pet-bubble" id="petBubble">Hello there!</div><div class="habitat-caption" id="habitatCaption">A cozy woodland habitat</div>
+   </div>
+   <div class="habitat-controls">
+    <button class="action primary" id="feedBtn">🥕 Feed</button><button class="action" id="bathBtn">🫧 Bath time</button><button class="action" id="playBtn">🧶 Play</button><button class="action" id="fetchBtn">🎾 Throw ball</button><button class="action" id="treatBtn">🍪 Treat</button><button class="action" id="sleepBtn">🌙 Sleep</button><button class="action" id="petBtn">♡ Cuddle</button>
+   </div>
+  </div>
+  <aside class="side-stack">
+   <div class="panel">
+    <div class="pet-title"><div class="pet-avatar" id="petAvatar">🦉</div><div><h3 id="petName">Pip</h3><p id="petSpecies">Baby snowy owl · Curious</p></div><span class="stage-tag" id="stageTag">BABY</span></div>
+    <div class="needs" id="needs"></div>
+    <div class="care-note" id="careNote">Pip is settling into the sanctuary. A little food and playtime will make today lovely.</div>
+   </div>
+   <div class="panel">
+    <div class="collection-mini"><h3>Your little family</h3><span id="miniCount">1 animal</span></div>
+    <div class="mini-pets" id="miniPets"></div>
+    <button class="action" style="width:100%;justify-content:center;margin-top:12px" data-goto="collection">See all animals →</button>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section class="page" id="page-collection">
+ <div class="section-head"><div><div class="eyebrow">Every friend has a story</div><h2>Your animal family</h2></div><div class="subtle" id="collectionCount">14 little friends</div></div>
+ <p class="subtle" style="margin:-5px 0 16px">All your animal friends are ready to meet you. Choose anyone to visit their habitat.</p>
+ <div class="collection-grid" id="collectionGrid"></div>
+</section>
+
+<section class="page" id="page-customize">
+ <div class="section-head"><div><div class="eyebrow">Make it feel like yours</div><h2>A little personal touch</h2></div><div class="subtle">For <span id="customPetName">Pip</span></div></div>
+ <div class="custom-grid">
+  <div class="custom-card"><h3>Dress up your friend</h3><p>Pick a little accessory for your pet.</p><div class="options" id="outfitOptions"></div></div>
+  <div class="custom-card"><h3>Change their habitat</h3><p>Give your animal a lovely place to explore.</p><div class="options" id="habitatOptions"></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3 style="margin:0 0 6px;font-size:15px">A note about growing</h3><p class="subtle" style="line-height:1.6;margin:0">Every friend begins as a baby. With time, care, meals, play, and rest, they grow into juveniles and eventually adults. Your progress is saved on this device.</p></div>
+</section>
+</main>
+<div class="footer-note">Made with care, for little moments of joy · Your progress saves automatically on this device.</div>
+</div>
+
+<div class="modal-backdrop" id="bathModal">
+ <div class="modal">
+  <div class="modal-head"><h3>Bath time 🫧</h3><button class="close" id="closeBath" aria-label="Close">×</button></div>
+  <p class="subtle" style="margin:7px 0 0">A gentle little wash for <span id="bathPetName">Pip</span>.</p>
+  <div class="bath-area" id="bathArea"><div class="bath-pet" id="bathPet">🦉</div></div>
+  <div class="bath-tools"><button class="action" id="soapBtn">🧼 Apply soap</button><button class="action" id="rinseBtn" disabled>🚿 Rinse</button></div>
+  <div class="bath-status" id="bathStatus">First, give your friend a little soap.</div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const species = [
+ {id:"owl",name:"Snowy Owl",emoji:"🦉",personality:"Curious",food:"fish",habitat:"Snowdrop grove",color:"#f5f2e9"},
+ {id:"greatowl",name:"Great Horned Owl",emoji:"🦉",personality:"Watchful",food:"fish",habitat:"Old oak tree"},
+ {id:"barnowl",name:"Barn Owl",emoji:"🦉",personality:"Gentle",food:"mice",habitat:"Meadow barn"},
+ {id:"tawnyowl",name:"Tawny Owl",emoji:"🦉",personality:"Quiet",food:"mice",habitat:"Mossy woodland"},
+ {id:"burrowingowl",name:"Burrowing Owl",emoji:"🦉",personality:"Curious",food:"insects",habitat:"Sunny burrow"},
+ {id:"fox",name:"Red Fox",emoji:"🦊",personality:"Playful",food:"berries",habitat:"Fern hollow"},
+ {id:"deer",name:"Fawn",emoji:"🦌",personality:"Gentle",food:"leaves",habitat:"Mossy meadow"},
+ {id:"rabbit",name:"Meadow Rabbit",emoji:"🐰",personality:"Bouncy",food:"carrots",habitat:"Clover patch"},
+ {id:"hedgehog",name:"Hedgehog",emoji:"🦔",personality:"Shy",food:"berries",habitat:"Fern nest"},
+ {id:"otter",name:"Little Otter",emoji:"🦦",personality:"Cheerful",food:"fish",habitat:"Willow pond"},
+ {id:"whale",name:"Little Whale",emoji:"🐳",personality:"Dreamy",food:"plankton",habitat:"Blue lagoon"},
+ {id:"dragon",name:"Dragon",emoji:"🐉",personality:"Brave",food:"fruit",habitat:"Misty mountain"},
+ {id:"phoenix",name:"Phoenix",emoji:"🐦‍🔥",personality:"Bright",food:"seeds",habitat:"Sunlit grove"},
+ {id:"unicorn",name:"Little Unicorn",emoji:"🦄",personality:"Magical",food:"apples",habitat:"Starlight meadow"}
+];
+const needsList=[["hunger","Hunger","🥕"],["energy","Energy","🌙"],["hygiene","Hygiene","🫧"],["happiness","Happiness","♡"],["fun","Fun","🧶"],["health","Well-being","✿"]];
+const defaultPet={id:"owl",name:"Pip",age:0,stage:"Baby",hunger:82,energy:88,hygiene:90,happiness:86,fun:78,health:100, outfit:"none", habitatStyle:"woodland",x:.5,y:.68,dir:1,activity:"idle",sleeping:false};
+let state={day:1,hearts:0,selected:"owl",pets:[{...defaultPet}],lastTick:Date.now()};
+let activePage="home",bubbleTimer=null,toastTimer=null,bathSoaped=false,dirty=false;
+try{const saved=JSON.parse(localStorage.getItem("littlePawsSaveV1"));if(saved&&saved.pets&&saved.pets.length){state={...state,...saved};}}catch(e){}
+// Every species is available from the beginning. Preserve existing progress and add new friends.
+const petNames={owl:"Pip",greatowl:"Hoot",barnowl:"Mallow",tawnyowl:"Hazel",burrowingowl:"Pebble",fox:"Maple",deer:"Clover",rabbit:"Biscuit",hedgehog:"Pipkin",otter:"Bubbles",whale:"Bluebell",dragon:"Fern",phoenix:"Ember",unicorn:"Starlight"};
+for(const sp of species){if(!state.pets.some(p=>p.id===sp.id)){state.pets.push({...defaultPet,id:sp.id,name:petNames[sp.id],age:0,stage:"Baby",x:.3+Math.random()*.4,dir:Math.random()>.5?1:-1});}}
+state.pets.forEach(p=>{p.sleeping=!!p.sleeping;p.activity=p.sleeping?"sleep":(p.activity||"idle")});
+function save(){state.lastTick=Date.now();try{localStorage.setItem("littlePawsSaveV1",JSON.stringify(state));}catch(e){}}
+function pet(){return state.pets.find(p=>p.id===state.selected)||state.pets[0]}
+function spec(p=pet()){return species.find(s=>s.id===p.id)}
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function bubble(msg){$("petBubble").textContent=msg;$("petBubble").classList.add("show");clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>$("petBubble").classList.remove("show"),2300)}
+function setPage(name){activePage=name;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="collection")renderCollection();if(name==="customize")renderCustomize();if(name==="home")renderHome()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.goto)));
+function renderNeeds(){const p=pet();$("needs").innerHTML=needsList.map(([key,label,icon])=>`<div class="need-row"><div class="need-name">${icon} ${label}</div><div class="bar"><i style="width:${p[key]}%;background:${p[key]<25?'#d99b82':p[key]<50?'#d8bd78':''}"></i></div><div class="need-value">${Math.round(p[key])}</div></div>`).join("")}
+function renderHome(){
+ const p=pet(),s=spec(p);$("habitat").classList.toggle("night",!!p.sleeping);$("habitat").dataset.style=p.habitatStyle||"woodland";$("habitat").classList.toggle("woodland-scene",true);$("petName").textContent=p.name;$("petSpecies").textContent=`Baby ${s.name.toLowerCase()} · ${s.personality}`;$("petAvatar").textContent=s.emoji;$("stageTag").textContent=p.stage.toUpperCase();$("habitatName").textContent=s.habitat;$("habitatCaption").textContent=p.habitatStyle==="woodland"?"A cozy woodland habitat":p.habitatStyle==="flower"?"A garden full of blooms":p.habitatStyle==="night"?"A peaceful moonlit nook":"A sunny little sanctuary";
+ $("customPetName").textContent=p.name;$("bathPetName").textContent=p.name;$("bathPet").textContent=s.emoji;
+ $("careNote").textContent=p.sleeping?`${p.name} is having a peaceful nap. Let them rest a little longer.`:p.hunger<30?`${p.name} is getting hungry. A little snack would be lovely.`:p.hygiene<30?`${p.name} could use a refreshing bath.`:p.energy<25?`${p.name} is sleepy. A cozy nap might help.`:`${p.name} is enjoying the sanctuary. A little care and playtime make the day special.`;
+ $("heartCount").textContent=state.hearts;$("dayLabel").textContent=`☀ Day ${state.day}`;$("miniCount").textContent=`${state.pets.length} ${state.pets.length===1?'animal':'animals'}`;$("collectionCount").textContent=`${state.pets.length} friends available`;
+ renderNeeds();renderMini();drawMain();
+}
+function renderMini(){$("miniPets").innerHTML=state.pets.map(p=>`<button class="mini-pet ${p.id===state.selected?'selected':''}" data-pet="${p.id}" title="${p.name}">${spec(p).emoji}</button>`).join("");$("miniPets").querySelectorAll("button").forEach(b=>b.onclick=()=>selectPet(b.dataset.pet))}
+function renderCollection(){
+ $("collectionGrid").innerHTML=species.map(s=>{const p=state.pets.find(x=>x.id===s.id);return `<article class="animal-card ${p&&p.id===state.selected?'selected':''}" data-card="${s.id}"><div class="animal-art"><canvas data-animal="${s.id}" width="260" height="180"></canvas></div><h3>${s.name}</h3><p>${p?`${p.name} · ${p.stage}`:"Ready to meet you"}</p><div class="card-bottom"><span class="tiny-tag">In your care</span><span class="selected-label">${p&&p.id===state.selected?'VISITING':'VISIT'}</span></div></article>`}).join("");
+ $("collectionGrid").querySelectorAll("canvas").forEach(c=>drawAnimal(c.getContext("2d"),c.width,c.height,c.dataset.animal,.4,0,"idle","none"));
+ $("collectionGrid").querySelectorAll("[data-card]").forEach(card=>card.onclick=()=>{selectPet(card.dataset.card);setPage("home")});
+}
+function selectPet(id){state.selected=id;const p=pet();p.sleeping=false;p.activity="idle";renderHome();save();toast(`${p.name} is happy to see you!`)}
+function unlockAvailable(){}
+function renderCustomize(){
+ const p=pet();$("customPetName").textContent=p.name;
+ const outfits=[["none","No accessory","·"],["bow","Little bow","🎀"],["scarf","Cozy scarf","🧣"],["crown","Flower crown","🌼"],["hat","Tiny hat","🧢"],["star","Star charm","⭐"]];
+ $("outfitOptions").innerHTML=outfits.map(([id,label,emoji])=>`<button class="option ${p.outfit===id?'chosen':''}" data-outfit="${id}"><div class="swatch" style="background:#f0f4eb">${emoji}</div>${label}</button>`).join("");
+ const habitats=[["woodland","Woodland","🌳"],["flower","Flower garden","🌷"],["night","Moonlight","🌙"],["sunny","Sunny meadow","☀️"]];
+ $("habitatOptions").innerHTML=habitats.map(([id,label,emoji])=>`<button class="option ${p.habitatStyle===id?'chosen':''}" data-habitat="${id}"><div class="swatch" style="background:${id==='night'?'#dce4ef':id==='sunny'?'#f4edcf':'#eaf1e4'}">${emoji}</div>${label}</button>`).join("");
+ $("outfitOptions").querySelectorAll("[data-outfit]").forEach(b=>b.onclick=()=>{p.outfit=b.dataset.outfit;renderCustomize();drawMain();save();toast("A new little look!")});
+ $("habitatOptions").querySelectorAll("[data-habitat]").forEach(b=>b.onclick=()=>{p.habitatStyle=b.dataset.habitat;renderCustomize();renderHome();save();toast("Habitat updated!")});
+}
+function action(key,amount,msg){const p=pet();p[key]=clamp(p[key]+amount);p.sleeping=false;p.activity=key==="fun"?"play":"happy";state.hearts+=1;renderHome();save();bubble(msg);toast(msg)}
+$("feedBtn").onclick=()=>action("hunger",24,`${pet().name} enjoyed a tasty meal!`);
+$("playBtn").onclick=()=>{const p=pet();action("fun",25,`${p.name} had a lovely playtime!`);p.happiness=clamp(p.happiness+10);p.energy=clamp(p.energy-8);renderHome()};
+$("petBtn").onclick=()=>{const p=pet();action("happiness",15,`${p.name} loves your gentle cuddles!`);p.health=clamp(p.health+2);renderHome()};
+$("sleepBtn").onclick=()=>{const p=pet();p.sleeping=!p.sleeping;p.activity=p.sleeping?"sleep":"idle";$("habitat").classList.toggle("night",p.sleeping);if(p.sleeping){bubble(`${p.name} curls up for a cozy nap...`);toast("The sanctuary is settling into night. Sweet dreams!")}else{bubble(`${p.name} is awake and refreshed!`);toast("Good morning!");p.energy=clamp(p.energy+12)}renderHome();save()};
+$("treatBtn").onclick=()=>{const p=pet();p.hunger=clamp(p.hunger+10);p.happiness=clamp(p.happiness+12);p.health=clamp(p.health+2);p.sleeping=false;p.activity="happy";state.hearts+=2;renderHome();save();bubble(`${p.name} loves that little treat!`);toast("A special treat for your friend 🍪")};
+$("fetchBtn").onclick=()=>{const p=pet(),ball=$("fetchBall");if(p.sleeping){toast("Let your friend wake up before playtime.");return}p.sleeping=false;p.activity="walk";p.fun=clamp(p.fun+18);p.energy=clamp(p.energy-7);p.happiness=clamp(p.happiness+12);state.hearts+=2;ball.classList.add("visible");ball.style.transition="none";ball.style.left="50%";ball.style.top="69%";const x=20+Math.random()*60;requestAnimationFrame(()=>{ball.style.transition="left .65s ease-out, top .65s ease-out";ball.style.left=x+"%";ball.style.top=(42+Math.random()*20)+"%"});bubble(`${p.name} is chasing the ball!`);toast("Fetch!");setTimeout(()=>{ball.style.transition="left .65s ease-in, top .65s ease-in";ball.style.left=(p.x*100)+"%";ball.style.top="69%";p.activity="happy";bubble(`${p.name} brought it back!`);renderHome();save();setTimeout(()=>ball.classList.remove("visible"),700)},950)};
+$("bathBtn").onclick=()=>{bathSoaped=false;$("soapBtn").disabled=false;$("rinseBtn").disabled=true;$("bathPet").classList.remove("soapy");$("bathStatus").textContent="First, give your friend a little soap.";$("bathModal").classList.add("open")};
+$("closeBath").onclick=()=>$("bathModal").classList.remove("open");
+$("bathModal").onclick=e=>{if(e.target===$("bathModal"))$("bathModal").classList.remove("open")};
+$("soapBtn").onclick=()=>{bathSoaped=true;$("bathPet").classList.add("soapy");$("bathPet").style.filter="drop-shadow(0 0 9px white)";$("bathStatus").textContent="All soapy! Now rinse with the shower."; $("soapBtn").disabled=true;$("rinseBtn").disabled=false};
+$("rinseBtn").onclick=()=>{if(!bathSoaped)return;const p=pet();p.hygiene=clamp(p.hygiene+45);p.happiness=clamp(p.happiness+8);p.sleeping=false;$("bathPet").classList.remove("soapy");$("bathPet").style.filter="";$("bathStatus").textContent="Squeaky clean! What a fluffy little friend."; $("rinseBtn").disabled=true;renderHome();save();toast(`${p.name} is all clean!`);setTimeout(()=>$("bathModal").classList.remove("open"),1100)};
+/* Soft 2D character renderer: each animal is drawn from original canvas shapes, with gentle motion. */
+function shadeHex(hex,amt){const n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amt)),g=Math.max(0,Math.min(255,((n>>8)&255)+amt)),b=Math.max(0,Math.min(255,(n&255)+amt));return `rgb(${r},${g},${b})`}
+function ellipse(c,x,y,rx,ry,color){c.fillStyle=color;if(typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color)){const grad=c.createRadialGradient(x-rx*.32,y-ry*.38,Math.max(1,rx*.04),x,y,Math.max(rx,ry)*1.18);grad.addColorStop(0,shadeHex(color,22));grad.addColorStop(.68,color);grad.addColorStop(1,shadeHex(color,-24));c.fillStyle=grad;}c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
+function circle(c,x,y,r,color){ellipse(c,x,y,r,r,color)}
+function path(c,pts,color){c.fillStyle=color;c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);c.closePath();c.fill()}
+function drawAnimal(c,w,h,id,t,dir,activity,outfit,stage="Baby"){
+  c.clearRect(0,0,w,h);c.save();
+  const s=Math.min(w/260,h/180),cx=w/2,base=h*.78;
+  const growth=stage==="Adult"?1.13:stage==="Juvenile"?1.04:.92;
+  c.translate(cx,base);c.scale(s*growth,s*growth);c.translate(-130,-112);
+  const sleeping=activity==="sleep",walking=activity==="walk"||activity==="play";
+  const bob=sleeping?0:(id==="rabbit"?Math.abs(Math.sin(t*(walking?8:2.2)))*(walking?8:2.2):Math.sin(t*3.8)*2.2);
+  const step=walking?Math.sin(t*9)*5:Math.sin(t*2)*.7;
+  const flutter=activity==="play"?Math.sin(t*12)*7:Math.sin(t*2.4)*2.5;
+  const blink=sleeping||Math.sin(t*1.25)>.965;
+  const fluff=(x,y,r,color)=>{for(let i=0;i<7;i++){const a=i*Math.PI*2/7;circle(c,x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.42,color)}circle(c,x,y,r*.72,color)};
+  const strokeEllipse=(x,y,rx,ry,fill,edge="#a98f78")=>{c.fillStyle=fill;c.strokeStyle=edge;c.lineWidth=1.5;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();c.stroke()};
+  c.translate(0,bob);
+  if(sleeping){c.translate(130,98);c.rotate(-.12);c.scale(1.02,.82);c.translate(-130,-98)}
+  if(dir<0){c.translate(260,0);c.scale(-1,1)}
+  ellipse(c,130,133,49,8,"rgba(75,99,67,.14)");
+  // Soft ambient highlights give the painted characters a plush, softly lit finish.
+  const glint=(x,y,r=1.5)=>{circle(c,x,y,r,"rgba(255,255,255,.34)")};
+  const eyes=(x1,y1,x2,y2)=>{if(blink){c.strokeStyle="#465349";c.lineWidth=2.4;c.lineCap="round";c.beginPath();c.moveTo(x1-4,y1);c.quadraticCurveTo(x1,y1+3,x1+4,y1);c.moveTo(x2-4,y2);c.quadraticCurveTo(x2,y2+3,x2+4,y2);c.stroke()}else{circle(c,x1,y1,4.2,"#465349");circle(c,x2,y2,4.2,"#465349");circle(c,x1-1.2,y1-1.5,1.3,"#fff");circle(c,x2-1.2,y2-1.5,1.3,"#fff")}};
+  const cheeks=(y=91)=>{ellipse(c,99,y,7,4,"#efb9aa");ellipse(c,161,y,7,4,"#efb9aa")};
+  if(id.includes("owl")){
+    const palettes={
+      owl:["#f1eee5","#fffaf0","#e8dfd0","#d8a56b"],
+      greatowl:["#a97853","#f1dfc8","#c18b60","#d49a5b"],
+      barnowl:["#e9d8b9","#fff2df","#c7a88b","#d99e61"],
+      tawnyowl:["#98745b","#ead5b7","#b98d68","#c88d54"],
+      burrowingowl:["#c49b70","#f6e8cf","#d7b88d","#d59a58"]
+    };
+    const q=palettes[id]||palettes.owl, body=q[0],face=q[1],wing=q[2];
+    // soft rounded body and layered feather wings
+    ellipse(c,130,94,43,43,body);ellipse(c,130,100,29,31,face);
+    ellipse(c,91+flutter*.35,92,13,27,wing);ellipse(c,169-flutter*.35,92,13,27,wing);
+    for(let i=0;i<5;i++){c.strokeStyle="rgba(112,91,70,.24)";c.lineWidth=1.2;c.beginPath();c.arc(92+i*3,89+i*2,10,1.1,2.5);c.stroke();c.beginPath();c.arc(168-i*3,89+i*2,10,.6,2);c.stroke()}
+    if(id==="greatowl"){path(c,[[94,61],[88,27],[113,48]],body);path(c,[[166,61],[172,27],[147,48]],body)}
+    else if(id==="tawnyowl"){path(c,[[96,59],[91,34],[116,49]],body);path(c,[[164,59],[169,34],[144,49]],body)}
+    else if(id==="burrowingowl"){ellipse(c,108,49,7,15,body);ellipse(c,152,49,7,15,body)}
+    else {path(c,[[98,58],[100,34],[118,51]],body);path(c,[[162,58],[160,34],[142,51]],body)}
+    circle(c,115,68,17,face);circle(c,145,68,17,face);
+    circle(c,115,68,9,"#fff");circle(c,145,68,9,"#fff");eyes(115,68,145,68);
+    path(c,[[125,79],[135,79],[130,88]],q[3]);
+    ellipse(c,130,108,17,13,face);
+    for(let i=0;i<8;i++){const x=107+(i%4)*8,y=96+Math.floor(i/4)*8;circle(c,x,y,1.5,wing)}
+    ellipse(c,113,128+step*.15,7,5,"#d49a62");ellipse(c,147,128-step*.15,7,5,"#d49a62");
+  }else if(id==="fox"){
+    // curled brush tail behind the body
+    c.save();c.translate(158,111);c.rotate(Math.sin(t*(walking?9:2.8))*.18);c.translate(-158,-111);
+    c.fillStyle="#bd7046";c.beginPath();c.moveTo(157,112);c.bezierCurveTo(198,112,207,82,187,74);c.bezierCurveTo(169,67,166,91,184,91);c.bezierCurveTo(195,89,191,80,185,81);c.fill();
+    ellipse(c,185,78,9,8,"#fff1df");c.restore();
+    ellipse(c,130,96,39,38,"#d9854d");ellipse(c,130,108,27,23,"#f5e5d1");
+    path(c,[[94,70],[91,25],[121,55]],"#cf7948");path(c,[[166,70],[169,25],[139,55]],"#cf7948");
+    path(c,[[101,58],[100,35],[116,55]],"#f0c1ad");path(c,[[159,58],[160,35],[144,55]],"#f0c1ad");
+    ellipse(c,130,111,18,10,"#fff8ee");eyes(116,86,144,86);cheeks(99);ellipse(c,130,101,5,4,"#51483f");
+    c.strokeStyle="#8c6b57";c.lineWidth=1;c.beginPath();c.moveTo(116,110);c.lineTo(104,113);c.moveTo(144,110);c.lineTo(156,113);c.stroke();
+  }else if(id==="deer"){
+    ellipse(c,130,98,37,40,"#c99a6e");ellipse(c,130,110,25,24,"#f1e2c9");
+    ellipse(c,98,75,13,21,"#bd8c64");ellipse(c,162,75,13,21,"#bd8c64");ellipse(c,98,75,6,13,"#edc7b0");ellipse(c,162,75,6,13,"#edc7b0");
+    // tiny branching antlers
+    c.strokeStyle="#9b7658";c.lineWidth=4;c.lineCap="round";c.beginPath();c.moveTo(111,57);c.lineTo(104,36);c.lineTo(96,29);c.moveTo(104,36);c.lineTo(108,25);c.moveTo(149,57);c.lineTo(156,36);c.lineTo(164,29);c.moveTo(156,36);c.lineTo(152,25);c.stroke();
+    eyes(117,88,143,88);ellipse(c,130,105,5,4,"#866653");cheeks(101);
+    for(let i=0;i<7;i++)circle(c,105+(i%4)*13,65+Math.floor(i/4)*7,2,"#fff0d9");
+    ellipse(c,112,132+step*.2,7,10,"#b9865e");ellipse(c,148,132-step*.2,7,10,"#b9865e");
+  }else if(id==="rabbit"){
+    ellipse(c,130,102,38,34,"#e8dfd5");
+    c.save();c.translate(111,59);c.rotate(-.16+Math.sin(t*2)*.025);ellipse(c,0,0,11,35,"#e8dfd5");ellipse(c,0,0,5.5,26,"#e8bfc0");c.restore();
+    c.save();c.translate(149,59);c.rotate(.16-Math.sin(t*2)*.025);ellipse(c,0,0,11,35,"#e8dfd5");ellipse(c,0,0,5.5,26,"#e8bfc0");c.restore();
+    fluff(130,129,11,"#fffaf2");eyes(117,91,143,91);ellipse(c,130,103,5,4,"#d99b9c");cheeks(105);
+    ellipse(c,111,132+step*.2,8,7,"#ded3c8");ellipse(c,149,132-step*.2,8,7,"#ded3c8");
+  }else if(id==="hedgehog"){
+    ellipse(c,130,100,43,34,"#b79b82");
+    for(let i=0;i<17;i++){const x=91+i*4.8, y=70+Math.sin(i*.7)*5;path(c,[[x,y+10],[x-7,43+Math.sin(i)*7],[x+7,y+5]],i%2?"#8e7a68":"#a18a75")}
+    ellipse(c,130,108,30,23,"#ead8c2");eyes(117,96,143,96);ellipse(c,130,106,4,3,"#594e45");cheeks(111);
+  }else if(id==="otter"){
+    // long tapered tail and little paws
+    c.save();c.translate(158,111);c.rotate(Math.sin(t*(walking?8:2.5))*.2);c.translate(-158,-111);
+    c.fillStyle="#87684f";c.beginPath();c.moveTo(157,111);c.quadraticCurveTo(198,124,190,139);c.quadraticCurveTo(177,146,162,126);c.fill();c.restore();
+    ellipse(c,130,100,40,37,"#98775e");ellipse(c,130,112,27,23,"#ead9c0");
+    ellipse(c,105,126+step*.2,9,6,"#87684f");ellipse(c,155,126-step*.2,9,6,"#87684f");
+    ellipse(c,130,102,6,4,"#51483f");eyes(116,87,144,87);cheeks(104);
+    c.strokeStyle="#9c8069";c.lineWidth=1;c.beginPath();c.moveTo(111,104);c.lineTo(96,101);c.moveTo(149,104);c.lineTo(164,101);c.stroke();
+  }else if(id==="whale"){
+    ellipse(c,130,91,55,39,"#83c5d5");ellipse(c,130,103,39,24,"#e1f2e9");
+    path(c,[[84,91],[58,70],[64,106]],"#70b8ca");path(c,[[176,91],[202,70],[196,106]],"#70b8ca");
+    ellipse(c,111,124,13,5,"#70b8ca");ellipse(c,149,124,13,5,"#70b8ca");
+    eyes(112,82,148,82);cheeks(96);
+    const spout=Math.sin(t*3.2);c.strokeStyle="#5d9ead";c.lineWidth=3;c.beginPath();c.moveTo(130,52);c.quadraticCurveTo(119+spout*3,30,130,23+Math.abs(spout)*4);c.stroke();
+    for(let i=0;i<3;i++)circle(c,120+i*10,20-(i%2)*7-Math.max(0,spout)*5,3,"#b5dce1");
+  }else if(id==="dragon"){
+    // little wings flutter as the dragon bobs
+    const flap=Math.sin(t*5)*5;
+    path(c,[[100,91],[65,48+flap],[91,58],[109,42],[116,82]],"#8da982");
+    path(c,[[160,91],[195,48-flap],[169,58],[151,42],[144,82]],"#8da982");
+    ellipse(c,130,99,39,40,"#9fb98d");ellipse(c,130,112,25,23,"#e5e9c9");
+    path(c,[[104,62],[103,35],[121,55]],"#829e77");path(c,[[156,62],[157,35],[139,55]],"#829e77");
+    path(c,[[110,48],[115,28],[123,53]],"#e7d7a5");path(c,[[150,48],[145,28],[137,53]],"#e7d7a5");
+    eyes(117,88,143,88);ellipse(c,130,104,5,3,"#58765c");cheeks(103);
+    for(let i=0;i<3;i++)path(c,[[111+i*14,124],[107+i*14,135],[118+i*14,130]],"#829e77");
+  }else if(id==="unicorn"){
+    ellipse(c,130,99,39,41,"#f0e7e9");ellipse(c,130,112,25,24,"#fff7f0");
+    path(c,[[112,61],[108,35],[126,55]],"#eee2e6");path(c,[[148,61],[152,35],[134,55]],"#eee2e6");
+    path(c,[[130,57],[122,22],[139,51]],"#e8c77f");
+    c.strokeStyle="#c9a8c9";c.lineWidth=5;c.beginPath();c.moveTo(101,91);c.quadraticCurveTo(79,78+Math.sin(t*2.5)*4,88+Math.sin(t*2.5)*3,59);c.stroke();
+    eyes(117,88,143,88);ellipse(c,130,105,5,4,"#d89fae");cheeks(102);
+    for(let i=0;i<4;i++)circle(c,97+i*21,120+(i%2)*5,2.5,"#d8b8db");
+  }else{ // phoenix
+    const wingBeat=Math.sin(t*5)*8;path(c,[[105,96],[69,57+wingBeat],[90,54-wingBeat*.4],[113,75]],"#e68b58");path(c,[[155,96],[191,57-wingBeat],[170,54+wingBeat*.4],[147,75]],"#edb65f");
+    ellipse(c,130,98,37,40,"#e9a36e");ellipse(c,130,111,24,22,"#f7dfb2");
+    path(c,[[110,59],[99,27],[126,52]],"#e58a56");path(c,[[150,59],[161,27],[134,52]],"#f0bb6b");
+    eyes(117,86,143,86);path(c,[[125,99],[135,99],[130,107]],"#d17b4e");cheeks(101);
+    for(let i=0;i<3;i++){path(c,[[103+i*27,120],[95+i*27,143],[110+i*27,132]],i%2?"#e58a56":"#e7b45f")}
+  }
+  // Extra character-detail pass: layered markings, soft texture and species-specific features.
+  const line=(x1,y1,x2,y2,color,width=1.5)=>{c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()};
+  const sparkle=(x,y,r,color)=>{c.save();c.translate(x,y);c.fillStyle=color;c.beginPath();c.moveTo(0,-r);c.quadraticCurveTo(r*.18,-r*.18,r,0);c.quadraticCurveTo(r*.18,r*.18,0,r);c.quadraticCurveTo(-r*.18,r*.18,-r,0);c.quadraticCurveTo(-r*.18,-r*.18,0,-r);c.fill();c.restore()};
+  const furStrokes=(points,color="rgba(255,255,255,.38)")=>{c.strokeStyle=color;c.lineWidth=1.15;c.lineCap="round";for(const [x,y,dx,dy] of points){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+dx*.45,y+dy*.35,x+dx,y+dy);c.stroke()}};
+  if(id.includes("owl")){
+    // Fine feather scallops make each owl's plumage read differently.
+    const featherColor=id==="owl"?"rgba(164,159,145,.48)":id==="greatowl"?"rgba(91,58,38,.42)":id==="barnowl"?"rgba(174,139,105,.42)":id==="tawnyowl"?"rgba(78,54,39,.43)":"rgba(139,103,67,.4)";
+    c.strokeStyle=featherColor;c.lineWidth=1.35;
+    for(let row=0;row<3;row++)for(let col=0;col<5;col++){const x=103+col*13+(row%2)*5,y=99+row*9;c.beginPath();c.moveTo(x-3,y-2);c.quadraticCurveTo(x,y+4,x+3,y-2);c.stroke()}
+    if(id==="barnowl") {ellipse(c,130,57,18,4,"rgba(255,255,255,.6)");line(106,54,114,57,"#c7a88b",1.4);line(146,57,154,54,"#c7a88b",1.4)}
+    if(id==="greatowl") {line(103,39,111,51,"#765039",2);line(157,51,165,39,"#765039",2)}
+    if(id==="burrowingowl") {for(let k=0;k<4;k++){circle(c,104+k*17,116+(k%2)*5,1.6,"#7e654c")}}
+    if(id==="tawnyowl") {for(let k=0;k<5;k++)line(101+k*12,82,105+k*12,88,"#805e48",1.2)}
+  } else if(id==="fox"){
+    // A pale muzzle mask, fine cheek fur and a white-tipped brush tail.
+    ellipse(c,130,108,17,10,"rgba(255,250,240,.78)");
+    furStrokes([[98,91,-8,4],[101,97,-7,4],[162,91,8,4],[159,97,7,4],[111,121,-4,5],[149,121,4,5]],"rgba(255,246,228,.68)");
+    ellipse(c,190,78,5,5,"#fff8ec");line(181,73,190,78,"rgba(255,255,255,.8)",2);
+  } else if(id==="deer"){
+    // Soft fawn coat dapples and a tiny forehead marking.
+    for(let k=0;k<9;k++){const x=103+(k%3)*13,y=73+Math.floor(k/3)*11;ellipse(c,x,y,2.3,3.2,"#f7e8d2")}
+    ellipse(c,130,78,3,5,"rgba(255,248,231,.75)");
+    furStrokes([[100,111,-5,3],[160,111,5,3],[116,127,-3,3],[144,127,3,3]],"rgba(255,244,224,.6)");
+  } else if(id==="rabbit"){
+    // Soft cheek fluff, whiskers and a tiny fluffy forehead tuft.
+    for(let k=0;k<3;k++){line(103,101+k*4,91-k,99+k*5,"#b8aaa0",1);line(157,101+k*4,169+k,99+k*5,"#b8aaa0",1)}
+    fluff(130,65,5,"#f8f3ec");furStrokes([[105,112,-5,4],[155,112,5,4],[113,123,-4,3],[147,123,4,3]],"rgba(255,255,255,.72)");
+  } else if(id==="hedgehog"){
+    // Two-tone quill tips and tiny individual quill highlights.
+    for(let k=0;k<13;k++){const x=96+k*5.6,y=61+Math.sin(k*.65)*5;line(x,y,x+(k%2?2:-2),y-8,k%2?"#d4c0a8":"#776453",1.5)}
+    ellipse(c,130,78,23,12,"rgba(255,255,255,.12)");
+  } else if(id==="otter"){
+    // Velvety coat sheen, muzzle dots and whiskers.
+    ellipse(c,130,115,18,11,"rgba(255,247,229,.32)");
+    for(let k=0;k<3;k++){circle(c,119+k*5,107+(k%2)*3,1,"#8b715c");circle(c,141-k*5,107+(k%2)*3,1,"#8b715c")}
+    for(let k=0;k<3;k++){line(111,109+k*3,96,106+k*5,"#c9b49d",1);line(149,109+k*3,164,106+k*5,"#c9b49d",1)}
+    furStrokes([[101,89,-5,5],[159,89,5,5],[112,126,-3,3],[148,126,3,3]],"rgba(255,244,224,.48)");
+  } else if(id==="whale"){
+    // Gentle ocean-speckle markings and a curved smile.
+    for(let k=0;k<7;k++){const x=91+(k*19)%78,y=101+(k%3)*7;circle(c,x,y,1.4,"rgba(255,255,255,.55)")}
+    c.strokeStyle="#679eaa";c.lineWidth=1.5;c.beginPath();c.arc(130,95,12,.25,Math.PI-.25);c.stroke();
+    sparkle(190,67,4,"#e7f7f2");sparkle(72,111,3,"#e7f7f2");
+  } else if(id==="dragon"){
+    // Tiny scales, a row of soft back-spines and warm belly plates.
+    for(let row=0;row<2;row++)for(let col=0;col<4;col++){const x=111+col*10+(row%2)*4,y=91+row*8;c.strokeStyle="rgba(82,119,78,.45)";c.lineWidth=1;c.beginPath();c.arc(x,y,3,Math.PI*.1,Math.PI*.9);c.stroke()}
+    for(let k=0;k<4;k++)path(c,[[111+k*13,65],[116+k*13,55],[121+k*13,66]],"#78936f");
+    for(let k=0;k<3;k++)line(119,115+k*5,141,115+k*5,"rgba(173,153,103,.45)",1);
+    if(!sleeping&&Math.sin(t*2.2)>.65){circle(c,130,35,2.5,"rgba(246,190,113,.75)");circle(c,136,29,1.5,"rgba(246,190,113,.55)")}
+  } else if(id==="phoenix"){
+    // Individual flame-feathers with golden shafts and a warm crest.
+    for(let k=0;k<4;k++){const x=94+k*24;c.strokeStyle="rgba(255,226,154,.8)";c.lineWidth=1.4;c.beginPath();c.moveTo(x,76);c.quadraticCurveTo(x-5,91,x+2,103);c.stroke()}
+    for(let k=0;k<3;k++)path(c,[[116+k*10,51],[120+k*10,39],[126+k*10,52]],k%2?"#f6ca75":"#e9a05d");
+    sparkle(177,69,4,"#f7d88c");
+  } else if(id==="unicorn"){
+    // Flowing layered mane strands and tiny magical freckles.
+    for(let k=0;k<4;k++){c.strokeStyle=["#c9a8d2","#e6b5c6","#b8c6df","#e8c77f"][k];c.lineWidth=2;c.beginPath();c.moveTo(98+k*3,87);c.quadraticCurveTo(79+k*2,75+Math.sin(t*2+k)*3,91+k*2,55+k*2);c.stroke()}
+    for(let k=0;k<3;k++)sparkle(103+k*24,117+(k%2)*7,2.5,"#d7b7df");
+    line(126,31,132,48,"rgba(255,255,255,.75)",1.5);
+  }
+  // Baby animals get a softer, rounder finishing touch; older stages get subtle definition.
+  if(stage==="Baby"){ellipse(c,100,103,5,3,"rgba(246,190,180,.22)");ellipse(c,160,103,5,3,"rgba(246,190,180,.22)")}
+  if(stage==="Adult"&&!sleeping){line(108,137,116,138,"rgba(112,125,100,.32)",1);line(144,138,152,137,"rgba(112,125,100,.32)",1)}
+
+  // Species-specific idle accents: tiny twinkles for the dragon and a soft nose twitch for rabbits.
+  if(id==="dragon"&&!sleeping){const glow=.45+.35*Math.sin(t*4);circle(c,188,91,3,"rgba(238,205,128,"+glow+")");circle(c,73,108,2,"rgba(238,205,128,"+glow+")")}
+  if(id==="rabbit"&&!sleeping){const noseY=104+Math.sin(t*7)*1.2;circle(c,130,noseY,2.8,"#d99b9c")}
+  // A little soft feather/fur texture and a tiny smile make each face feel alive.
+  if(!id.includes("owl")&&id!=="whale"){c.strokeStyle="rgba(255,255,255,.45)";c.lineWidth=1.4;c.lineCap="round";c.beginPath();c.moveTo(124,115);c.quadraticCurveTo(130,120,136,115);c.stroke()}
+  // accessories
+  if(outfit==="bow"){circle(c,160,48,7,"#e6a4a2");circle(c,172,48,7,"#e6a4a2");circle(c,166,49,3,"#bd7778")}
+  if(outfit==="scarf"){c.strokeStyle="#c98782";c.lineWidth=7;c.beginPath();c.arc(130,91,32,.25,Math.PI-.25);c.stroke();c.fillStyle="#c98782";c.fillRect(145,105,7,16)}
+  if(outfit==="crown"){for(let i=0;i<5;i++)circle(c,111+i*9,43-Math.sin(i/4*Math.PI)*7,5,"#e7c978")}
+  if(outfit==="hat"){ellipse(c,130,38,27,7,"#b7a58c");c.fillStyle="#b7a58c";c.beginPath();c.roundRect(113,17,34,23,7);c.fill()}
+  if(outfit==="star"){circle(c,169,89,7,"#f0cf72")}
+  c.restore();
+}
+let mainCtx=$("mainPet").getContext("2d"),lastFrame=0;
+function drawMain(){const canvas=$("mainPet"),rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr)}const p=pet();drawAnimal(mainCtx,canvas.width,canvas.height,p.id,performance.now()/1000,p.dir,p.sleeping?"sleep":p.activity,p.outfit,p.stage)}
+function frame(ts){const p=pet();if(!p.sleeping){p.x+=p.dir*(p.activity==="play"?.00012:.000045);if(p.x>.75){p.x=.75;p.dir=-1;p.activity="idle"}if(p.x<.25){p.x=.25;p.dir=1;p.activity="idle"}}const canvas=$("mainPet");if(canvas.width){const ctx=canvas.getContext("2d");const rect=canvas.getBoundingClientRect();ctx.clearRect(0,0,canvas.width,canvas.height);const dpr=canvas.width/Math.max(1,rect.width);ctx.save();ctx.translate((p.x-.5)*rect.width*dpr,0);drawAnimal(ctx,canvas.width,canvas.height,p.id,ts/1000,p.dir,p.sleeping?"sleep":p.activity,p.outfit,p.stage);ctx.restore()}requestAnimationFrame(frame)}
+function tick(){const now=Date.now(),elapsed=Math.min(3600000,now-(state.lastTick||now)),mins=elapsed/60000;if(mins>0){for(const p of state.pets){if(p.sleeping){p.energy=clamp(p.energy+mins*.55);p.hunger=clamp(p.hunger-mins*.035)}else{p.hunger=clamp(p.hunger-mins*.12);p.energy=clamp(p.energy-mins*.07);p.hygiene=clamp(p.hygiene-mins*.045);p.fun=clamp(p.fun-mins*.06);p.happiness=clamp(p.happiness-mins*.035)}if(p.hunger<12||p.energy<10)p.health=clamp(p.health-mins*.025);if(p.age<100)p.age+=mins*.012;if(p.age>=30&&p.stage==="Baby")p.stage="Juvenile";if(p.age>=75)p.stage="Adult"}}
+ state.day=Math.max(state.day,Math.floor((Date.now()-(state.startedAt||Date.now()))/86400000)+1);unlockAvailable();state.lastTick=now;save();if(activePage==="home")renderHome();if(activePage==="collection")renderCollection()}
+// Tap your little friend for a gentle petting interaction.
+$("mainPet").style.cursor="pointer";
+$("mainPet").addEventListener("click",()=>{
+  const p=pet();
+  if(p.sleeping){bubble(`Shhh... ${p.name} is having a cozy nap. 💛`);return;}
+  const reactions={
+    fox:"A happy tail wag for you! 🦊💕",
+    rabbit:"A tiny nose wiggle! That tickles! 🐰💕",
+    hedgehog:"A little snuffle and a cuddle! 🦔💕",
+    otter:"A happy little wiggle! 🦦💕",
+    whale:"A bubbly hello just for you! 🐳💕",
+    dragon:"A warm, sparkly nuzzle! 🐉💕",
+    phoenix:"A little flutter of happiness! 🔥💕",
+    unicorn:"A magical nuzzle! 🦄💕",
+    deer:"A gentle nuzzle. 💕"
+  };
+  p.activity="happy";
+  p.happiness=clamp(p.happiness+4);
+  state.hearts+=1;
+  renderHome();save();
+  bubble(reactions[p.id]||(p.id.includes("owl")?"A sweet little head tilt! 🦉💕":"Your little friend loves being petted! 💕"));
+});
+window.addEventListener("resize",drawMain);
+if(!state.startedAt)state.startedAt=Date.now();
+renderHome();renderCollection();renderCustomize();tick();requestAnimationFrame(frame);
+setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
